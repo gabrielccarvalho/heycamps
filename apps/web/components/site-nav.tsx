@@ -2,15 +2,17 @@
 
 import * as React from "react"
 import Image from "next/image"
+import { usePathname } from "next/navigation"
 import { useTheme } from "next-themes"
 
 import { Nav } from "@workspace/ui/heycamps/nav"
 
-import { SECTIONS } from "@/lib/content"
+import { PAGES, SECTIONS } from "@/lib/content"
 
 export function SiteNav() {
   const [here, setHere] = React.useState("")
   const { setTheme } = useTheme()
+  const pathname = usePathname()
 
   React.useEffect(() => {
     const io = new IntersectionObserver(
@@ -34,7 +36,7 @@ export function SiteNav() {
     <div className="top">
       <div className="w">
         <Nav
-          home="#top"
+          home="/"
           mark={
             <Image
               src="/img/logo.webp"
@@ -48,9 +50,10 @@ export function SiteNav() {
           action={{ label: "Get in touch", href: "#contact" }}
           links={SECTIONS.map((s) => ({
             label: s.label,
-            href: `#${s.id}`,
+            href: s.id === "contact" ? "#contact" : `/#${s.id}`,
             current: here === s.id,
           }))}
+          pages={PAGES.map((p) => ({ ...p, current: pathname === p.href }))}
         />
       </div>
     </div>

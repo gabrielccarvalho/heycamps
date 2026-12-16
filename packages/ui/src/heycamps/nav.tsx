@@ -70,6 +70,7 @@ function Nav({
   mark,
   home = "/",
   links,
+  pages = [],
   action,
   onThemeChange,
   className,
@@ -80,6 +81,8 @@ function Nav({
   mark?: React.ReactNode
   home?: string
   links: NavLink[]
+  /** Separate pages, set apart from the links after a divider. */
+  pages?: NavLink[]
   action?: { label: string; href: string }
   /** Called with the new theme after the theme key is pressed. */
   onThemeChange?: (theme: Theme) => void
@@ -106,7 +109,7 @@ function Nav({
     }
   }, [open])
 
-  const list = links.map((l) => (
+  const item = (l: NavLink) => (
     <li key={l.href + l.label}>
       <a
         href={l.href}
@@ -116,7 +119,14 @@ function Nav({
         {l.label}
       </a>
     </li>
-  ))
+  )
+  const list = (
+    <>
+      {links.map(item)}
+      {pages.length > 0 && <li className="hc-nav__gap" aria-hidden />}
+      {pages.map(item)}
+    </>
+  )
 
   return (
     <header ref={root} className={cn("hc-nav", className)} {...props}>

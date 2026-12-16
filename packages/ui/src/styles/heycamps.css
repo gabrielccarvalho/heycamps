@@ -370,11 +370,13 @@ a.hc-box:hover .hc-box__go { color: var(--ink); }
 .hc-nav li a { display: block; padding: var(--space-2) 0; color: var(--ink-muted); text-decoration: none; border-radius: 4px; transition: color var(--time-quick) var(--ease-out); }
 .hc-nav li a:hover, .hc-nav li a[aria-current] { color: var(--ink); }
 .hc-nav a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.hc-nav__gap { align-self: center; width: 1px; height: 16px; background: var(--line); }
 .hc-nav__tools { display: flex; align-items: center; gap: var(--space-2); }
 .hc-nav .hc-nav__menu { display: none; }
 .hc-nav__sheet { position: absolute; left: 0; right: 0; top: calc(100% + var(--space-2)); padding: var(--space-4) var(--space-6); border-radius: var(--radius-lg); background: var(--surface); box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.5); animation: hc-in 240ms var(--ease-out); }
 .hc-nav__sheet ul { display: grid; gap: 0; }
 .hc-nav__sheet a { padding: var(--space-3) 0; }
+.hc-nav__sheet .hc-nav__gap { width: auto; height: 1px; margin: var(--space-2) 0; }
 @media (max-width: 760px) {
   .hc-nav { padding-left: var(--space-4); }
   .hc-nav__links { display: none; }

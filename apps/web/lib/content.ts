@@ -10,6 +10,8 @@ export const SECTIONS = [
   { label: "Contact", id: "contact" },
 ]
 
+export const PAGES = [{ label: "About", href: "/about" }]
+
 export const SOCIAL = [
   { label: "GitHub", href: "https://github.com/gabrielccarvalho" },
   {

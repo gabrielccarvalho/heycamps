@@ -3,9 +3,15 @@ import localFont from "next/font/local"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
+import { Atmosphere } from "@workspace/ui/heycamps/atmosphere"
+import { Contact } from "@workspace/ui/heycamps/contact"
+import { TextLink } from "@workspace/ui/heycamps/text-link"
+
 import "@workspace/ui/globals.css"
 import "./site.css"
+import { SiteNav } from "@/components/site-nav"
 import { ThemeProvider } from "@/components/theme-provider"
+import { AIR, EMAIL, SOCIAL } from "@/lib/content"
 import { cn } from "@workspace/ui/lib/utils"
 
 const fontSans = localFont({
@@ -50,7 +56,30 @@ export default function RootLayout({
           enableSystem={false}
           storageKey="heycamps-theme"
         >
+          <Atmosphere stops={AIR} />
+          <a className="skip small" href="#main">
+            Skip to content
+          </a>
+          <SiteNav />
           {children}
+          <Contact className="end" id="contact" email={EMAIL}>
+            A few lines are enough to start.
+          </Contact>
+          <footer className="w foot small">
+            <span>© 2026 Gabriel Carvalho</span>
+            <div>
+              {SOCIAL.map((s) => (
+                <TextLink
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {s.label}
+                </TextLink>
+              ))}
+            </div>
+          </footer>
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />
