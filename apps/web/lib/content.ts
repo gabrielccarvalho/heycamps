@@ -22,8 +22,9 @@ export const CAREER: TimelineEntry[] = [
     place: "Austin, US (remote)",
     highlight: "Fast Shopify and Next.js storefronts for e-commerce brands.",
     notes: [
-      "Write custom Shopify features in Liquid and the Shopify APIs that lift conversion.",
-      "Lead code reviews and mentor junior engineers.",
+      "Build custom store features with Liquid and the Shopify APIs that turn more visits into sales.",
+      "Work with designers and PMs from the first design to launch.",
+      "Lead code reviews and mentor junior developers in React and Shopify.",
     ],
   },
   {
@@ -36,7 +37,8 @@ export const CAREER: TimelineEntry[] = [
       "Debt renegotiation and credit tools used by millions of people.",
     notes: [
       "Built the app’s secure areas in React Native, with biometric login and push notifications.",
-      "Brought Google Ads into Consumidor Positivo, opening a new revenue line.",
+      "Added Google Ads to the Consumidor Positivo platform, which raised its ad revenue.",
+      "Improved the linting and docs, so new developers settled in faster.",
     ],
   },
   {
@@ -46,9 +48,11 @@ export const CAREER: TimelineEntry[] = [
     period: "Jun 2020 – Oct 2021",
     place: "Lille, France (remote)",
     highlight:
-      "Moved the site from React to Next.js and took it to Google’s first page.",
+      "Inclusive education tools that reach thousands of schoolchildren.",
     notes: [
-      "Built one React Native Web app for app stores, browsers and desktop, for inclusive education.",
+      "Built one React Native Web app for app stores, browsers and, with Electron, the desktop.",
+      "Made plugins that help children learn and work together.",
+      "Moved the website from React to Next.js and took it to Google’s first page.",
     ],
   },
   {
@@ -57,7 +61,10 @@ export const CAREER: TimelineEntry[] = [
     year: "2020",
     period: "Mar – Jun 2020",
     place: "Natal, Brazil",
-    highlight: "The React site and charts for a labor quality platform.",
+    highlight: "The complete React website for a labor quality platform.",
+    notes: [
+      "Built its charts with Recharts, to make the data easy to analyze.",
+    ],
   },
   {
     company: "iFeira",
@@ -66,6 +73,10 @@ export const CAREER: TimelineEntry[] = [
     period: "Aug – Nov 2019",
     place: "Natal, Brazil",
     highlight: "Dashboards and mobile apps for a grocery delivery service.",
+    notes: [
+      "Built the React and React Native components, inspired by the leading delivery apps.",
+      "Made the dashboards the business used to manage its deliveries.",
+    ],
   },
 ]
 

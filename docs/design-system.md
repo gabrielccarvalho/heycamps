@@ -146,8 +146,8 @@ Geist for almost everything, Geist Mono for a few jobs. Both are variable fonts 
 | Class     | Size / line  | Weight | Tracking | Use                                                                       |
 | :-------- | :----------- | :----- | :------- | :------------------------------------------------------------------------ |
 | `display` | 56 / 60      | 600    | -0.04em  | The `h1` and every section title                                          |
-| `title`   | 36 / 42      | 600    | -0.03em  | Names inside a section: a project, a company, a year                      |
-| `heading` | 24 / 30      | 600    | -0.02em  | Tile names, links in the mobile menu                                      |
+| `title`   | 36 / 42      | 600    | -0.03em  | Names that stand alone in a section, such as a project                    |
+| `heading` | 24 / 30      | 600    | -0.02em  | Names in a list: tiles, companies, years, links in the mobile menu        |
 | `lead`    | 18 / 28      | 400    | -0.01em  | The main line of a timeline entry. Turns mono under a headline, see below |
 | `body`    | 16 / 26      | 400    | normal   | Running text                                                              |
 | `small`   | 14 / 20      | 500    | normal   | Buttons, nav, metadata, footer                                            |
@@ -168,6 +168,7 @@ At 760px and below:
 Rules:
 
 - **Mono under a headline.** The paragraph below a hero, intro, section or contact title is Geist Mono at 16 / 26. Put `lead` on it, and `site.css` does the rest inside `.hero`, `.part`, `.intro` and `.hc-contact__text`.
+- **One big thing at a time.** Items listed under a `display` title are named in `heading`, not `title`. On phones `title` is too close to `display` (36 against 44) to read as a level below it.
 - **Headlines stay at 600.** For more emphasis, add space.
 - **No eyebrows.** A section starts with its title. `Companies` is the exception, because its label is all the text it has.
 - **Balance and wrap.** Headlines use `text-wrap: balance` and paragraphs `pretty`. Keep text under about 70 characters a line.
@@ -427,13 +428,13 @@ Turns one square picture into squares that settle into place and crumble at the 
 
 A rail of squares from now into the past, lit as far as the reader has scrolled.
 
-| Field                      | Notes                                            |
-| :------------------------- | :----------------------------------------------- |
-| `company`, `role`, `place` | Company as the title, the rest on the line below |
-| `year`                     | When it began, set large beside the rail         |
-| `period`                   | Shown as written: "Nov 2024 – now"               |
-| `highlight`                | The one thing to remember about the role         |
-| `notes`                    | Optional, one or two short lines                 |
+| Field                      | Notes                                                                                    |
+| :------------------------- | :--------------------------------------------------------------------------------------- |
+| `company`, `role`, `place` | Company in `heading`, the role below it in full ink, then the place in muted `small`     |
+| `year`                     | When it began, in muted `heading` beside the rail. Hidden on phones                      |
+| `period`                   | Shown as written: "Nov 2024 – now". Always include the year, since phones show only this |
+| `highlight`                | The one thing to remember about the role                                                 |
+| `notes`                    | Optional, one to three short lines: what was built, then what it changed                 |
 
 Newest first. Stops follow the light sequence, and everything from the fourth entry on is purple. Pass `title` as a node so it can hold a `Lit` word. The component renders the `h2` itself.
 
@@ -495,17 +496,19 @@ When drawing a scene:
 - The name is lowercase: heycamps. Everything else is sentence case.
 - "I" speaks to "you": "I plan, design and build Shopify stores, web apps and AI tools."
 - Say what was built and for whom. Skip "passionate", "cutting-edge" and resume phrasing like "Enhanced X through Y".
+- Job descriptions on About keep to what the LinkedIn profile claims, in plain words.
 - No emoji and no exclamation marks.
 - Use curly apostrophes (I’ve) and en dashes in ranges (Nov 2021 – Jul 2023).
 - Links that leave the site get `target="_blank"` and `rel="noopener noreferrer"`.
 
-| Text               | Length                 |
-| :----------------- | :--------------------- |
-| Section title      | Two to seven words     |
-| Lead               | One to three sentences |
-| Tile text          | One sentence           |
-| Project text       | About eight words      |
-| Timeline highlight | One sentence           |
+| Text               | Length                          |
+| :----------------- | :------------------------------ |
+| Section title      | Two to seven words              |
+| Lead               | One to three sentences          |
+| Tile text          | One sentence                    |
+| Project text       | About eight words               |
+| Timeline highlight | One sentence                    |
+| Timeline notes     | One to three, one sentence each |
 
 ## Logo, icons and images
 

@@ -6,7 +6,7 @@ import { cn } from "@workspace/ui/lib/utils"
 export type TimelineEntry = {
   company: string
   role: string
-  /** The year it began, set large beside the rail. */
+  /** The year it began, beside the rail. Hidden on phones, so `period` has to name it too. */
   year: string
   /** Shown as written, e.g. "Nov 2024 – now". */
   period: string
@@ -34,14 +34,13 @@ function Timeline({
         {items.map((it, i) => (
           <li key={it.company + it.period} data-tone={TONES[Math.min(i, 3)]}>
             <div className="hc-line__when">
-              <p className="title">{it.year}</p>
+              <p className="heading">{it.year}</p>
               <p className="small">{it.period}</p>
             </div>
             <div className="hc-line__what">
-              <h3 className="title">{it.company}</h3>
-              <p className="small">
-                {it.role}, {it.place}
-              </p>
+              <h3 className="heading">{it.company}</h3>
+              <p className="hc-line__role body">{it.role}</p>
+              <p className="small">{it.place}</p>
               <p className="hc-line__high lead">{it.highlight}</p>
               {it.notes && (
                 <ul className="body">
