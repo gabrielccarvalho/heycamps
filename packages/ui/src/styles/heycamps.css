@@ -399,6 +399,21 @@ a.hc-box:hover .hc-box__go { color: var(--ink); }
   .hc-profile__facts { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-8); }
 }
 
+/* Timeline: the rail runs from the first dot to the last. */
+.hc-line { display: grid; gap: var(--space-12); margin: 0; padding: 0; list-style: none; }
+.hc-line > li { position: relative; display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: var(--space-12); padding-left: var(--space-8); }
+.hc-line > li::before { content: ""; position: absolute; left: 0; top: 9px; width: 9px; height: 9px; border-radius: var(--radius-full); background: var(--ground); box-shadow: 0 0 0 1.5px var(--border); }
+.hc-line > li:first-child::before { background: var(--green-ink); box-shadow: 0 0 0 1.5px var(--green-ink), 0 0 12px var(--glow-green); }
+.hc-line > li:not(:last-child)::after { content: ""; position: absolute; left: 4px; top: 22px; bottom: calc(-1 * var(--space-12) + 4px); width: 1px; background: var(--line); }
+.hc-line h3 { margin: 0; color: var(--ink); }
+.hc-line__head p { margin: var(--space-1) 0 0; color: var(--ink-muted); }
+.hc-line ul { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; color: var(--ink-muted); text-wrap: pretty; }
+@media (max-width: 760px) {
+  .hc-line { gap: var(--space-8); }
+  .hc-line > li { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding-left: var(--space-6); }
+  .hc-line > li:not(:last-child)::after { bottom: calc(-1 * var(--space-8) + 4px); }
+}
+
 /* Process: sketch, code, live. One screen standing over the horizon; the next stage washes over the last with a very soft edge. */
 @property --wash { syntax: '<percentage>'; inherits: false; initial-value: 170%; }
 .hc-make { --s: 0.86; --tone: var(--glow-purple); min-width: 0; }

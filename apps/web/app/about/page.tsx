@@ -2,8 +2,9 @@ import type { Metadata } from "next"
 import Image from "next/image"
 
 import { Profile } from "@workspace/ui/heycamps/profile"
+import { Timeline } from "@workspace/ui/heycamps/timeline"
 
-import { INTRO } from "@/lib/content"
+import { CAREER, INTRO } from "@/lib/content"
 
 export const metadata: Metadata = {
   title: "About",
@@ -30,6 +31,10 @@ export default function Page() {
           facts={INTRO.facts}
         />
       </div>
+      <section className="w part" id="career">
+        <h2 className="display hc-arrive">Where I’ve worked</h2>
+        <Timeline items={CAREER} />
+      </section>
     </main>
   )
 }
