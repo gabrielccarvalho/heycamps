@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { useTheme } from "next-themes"
 
 import { Nav } from "@workspace/ui/heycamps/nav"
@@ -34,6 +35,15 @@ export function SiteNav() {
       <div className="w">
         <Nav
           home="#top"
+          mark={
+            <Image
+              src="/img/logo.webp"
+              alt=""
+              width={66}
+              height={48}
+              priority
+            />
+          }
           onThemeChange={setTheme}
           action={{ label: "Get in touch", href: "#contact" }}
           links={SECTIONS.map((s) => ({

@@ -67,6 +67,7 @@ export type NavLink = { label: string; href: string; current?: boolean }
 // The bar at the top of every page: the name, a few links, the theme key and one action.
 function Nav({
   name = "heycamps",
+  mark,
   home = "/",
   links,
   action,
@@ -75,6 +76,8 @@ function Nav({
   ...props
 }: React.ComponentProps<"header"> & {
   name?: string
+  /** Shown before the name. */
+  mark?: React.ReactNode
   home?: string
   links: NavLink[]
   action?: { label: string; href: string }
@@ -118,6 +121,7 @@ function Nav({
   return (
     <header ref={root} className={cn("hc-nav", className)} {...props}>
       <a className="hc-nav__name" href={home}>
+        {mark}
         {name}
       </a>
       <nav className="hc-nav__links" aria-label="Main">
