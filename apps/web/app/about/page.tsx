@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, ResolvingMetadata } from "next"
 import Image from "next/image"
 
 import { Profile } from "@workspace/ui/heycamps/profile"
@@ -6,10 +6,21 @@ import { Timeline } from "@workspace/ui/heycamps/timeline"
 
 import { CAREER, INTRO } from "@/lib/content"
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Gabe Carvalho, software engineer in Natal, Brazil. Five years of web and mobile products for e-commerce, fintech and education.",
+const description =
+  "Gabe Carvalho, software engineer in Natal, Brazil. Five years of web and mobile products for e-commerce, fintech and education."
+
+export async function generateMetadata(
+  _: unknown,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const { openGraph, twitter } = await parent
+  const title = "About · heycamps"
+  return {
+    title: "About",
+    description,
+    openGraph: { ...openGraph, title, description },
+    twitter: { ...twitter, title, description },
+  }
 }
 
 export default function Page() {

@@ -36,7 +36,7 @@ export function SiteNav() {
     <div className="top">
       <div className="w">
         <Nav
-          home="/"
+          home={pathname === "/" ? "#top" : "/"}
           mark={
             <Image
               src="/img/logo.webp"
