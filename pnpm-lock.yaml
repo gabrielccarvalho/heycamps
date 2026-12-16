@@ -38,6 +38,9 @@ importers:
       '@workspace/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      botid:
+        specifier: ^1.5.15
+        version: 1.5.15(next@16.4.6(@babel/core@8.1.4)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       lucide-react:
         specifier: ^1.91.0
         version: 1.91.0(@types/react@19.3.3)(react@19.3.1)
@@ -1440,6 +1443,17 @@ packages:
     resolution: {integrity: sha512-PLpJYAY52EQ4M5wQLvf3P4xUN5YkMKgvSj4blxNwUphH7AqgHzXSscLg1xGVHJp0Q7bWAONvTQ8NjUo3R5ERIw==}
     engines: {node: '>=6.0.0'}
     hasBin: true
+
+  botid@1.5.15:
+    resolution: {integrity: sha512-5tbD5C1YlNQFx+bQX0Qb3knmTcv8GuMRSpcKQ7wEM2mj7JOTu+JNQXIcWo5+qrrWCdfz2VLbpSLR5TMrK3VNmw==}
+    peerDependencies:
+      next: '*'
+      react: ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      next:
+        optional: true
+      react:
+        optional: true
 
   brace-expansion@5.0.12:
     resolution: {integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==}
@@ -3797,6 +3811,11 @@ snapshots:
   baseline-browser-mapping@2.10.32: {}
 
   baseline-browser-mapping@2.11.44: {}
+
+  botid@1.5.15(next@16.4.6(@babel/core@8.1.4)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
+    optionalDependencies:
+      next: 16.4.6(@babel/core@8.1.4)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
 
   brace-expansion@5.0.12:
     dependencies:
