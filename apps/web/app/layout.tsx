@@ -20,10 +20,16 @@ const fontMono = localFont({
   variable: "--font-geist-mono",
 })
 
+const title = "heycamps"
+const description =
+  "Gabe Carvalho, software engineer and architect. From sketch to code to live product: Shopify, Next.js, React, AI integrations and architecture."
+
 export const metadata: Metadata = {
-  title: "heycamps",
-  description:
-    "Gabe Carvalho, software engineer and architect. From sketch to code to live product: Shopify, Next.js, React, AI integrations and architecture.",
+  metadataBase: new URL("https://heycamps.dev"),
+  title,
+  description,
+  openGraph: { title, description, siteName: title, type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 }
 
 export default function RootLayout({
