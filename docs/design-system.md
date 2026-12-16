@@ -201,7 +201,7 @@ Base unit 4px.
 | `--space-16` | 64px  | Timeline title to entries, entries on phones         |
 | `--space-24` | 96px  | Between sections on phones, between timeline entries |
 | `--space-40` | 160px | Between sections                                     |
-| `--space-64` | 256px | Defined, not used                                    |
+| `--space-64` | 256px | Above the section after `.intro`, clear of its glow  |
 
 | Token           | Value  | Use                                                                      |
 | :-------------- | :----- | :----------------------------------------------------------------------- |
@@ -221,7 +221,7 @@ Base unit 4px.
 | Class in `site.css` | Does                                                                     |
 | :------------------ | :----------------------------------------------------------------------- |
 | `.w`                | The centered column: `--content` plus gutters of 32px, or 16px on phones |
-| `.part`             | A section: 160px above it, 96px on phones                                |
+| `.part`             | A section: 160px above it (256px after `.intro`), 96px on phones         |
 | `.part.over`        | Same, with title and lead centered over a scene                          |
 | `.met`              | The company logos, close under the hero                                  |
 | `.row`              | A wrapping row of buttons, 16px apart                                    |
