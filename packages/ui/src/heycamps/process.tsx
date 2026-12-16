@@ -187,6 +187,7 @@ function Process({
 }) {
   const still = useReducedMotion()
   const [state, setState] = React.useState({ at: 0, was: -1 })
+  const [seen, setSeen] = React.useState(false)
   const root = React.useRef<HTMLDivElement>(null)
   const at = still ? 2 : state.at
   const was = still ? -1 : state.was
@@ -197,22 +198,20 @@ function Process({
 
   React.useEffect(() => {
     if (still) return
-    let timer = 0
-    function next() {
-      setState((s) => ({ at: (s.at + 1) % 3, was: s.at }))
-    }
-    const io = new IntersectionObserver((e) => {
-      clearInterval(timer)
-      if (e[e.length - 1]!.isIntersecting) {
-        timer = window.setInterval(next, 7000)
-      }
-    })
+    const io = new IntersectionObserver((e) =>
+      setSeen(e[e.length - 1]!.isIntersecting)
+    )
     io.observe(root.current!)
-    return () => {
-      clearInterval(timer)
-      io.disconnect()
-    }
+    return () => io.disconnect()
   }, [still])
+
+  React.useEffect(() => {
+    if (still || !seen) return
+    const timer = window.setTimeout(() => {
+      setState((s) => ({ at: (s.at + 1) % 3, was: s.at }))
+    }, 3000)
+    return () => clearTimeout(timer)
+  }, [still, seen, state])
 
   return (
     <div

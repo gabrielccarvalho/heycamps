@@ -392,30 +392,30 @@ a.hc-box:hover .hc-box__go { color: var(--ink); }
   transform: scale(var(--s)) rotateX(9deg) rotateY(-19deg) rotateZ(1.5deg);
   background: var(--surface);
   box-shadow: -2px 2px 0 color-mix(in srgb, var(--line) 80%, var(--ink)), -5px 6px 0 var(--line), -8px 10px 0 color-mix(in srgb, var(--line) 70%, var(--ground)), -30px 60px 90px -30px color-mix(in srgb, var(--tone) 40%, transparent);
-  animation: hc-stand 11s var(--ease-drift) infinite alternate; transition: box-shadow 2600ms var(--ease-drift);
+  animation: hc-stand 11s var(--ease-drift) infinite alternate; transition: box-shadow 1200ms var(--ease-drift);
 }
 @keyframes hc-stand { to { transform: scale(var(--s)) translateY(-8px) rotateX(6deg) rotateY(-13deg) rotateZ(1deg); } }
 .hc-make__sheet { position: absolute; inset: 0; border-radius: 20px; overflow: hidden; background: var(--surface); font-family: var(--font-sans); color: var(--ink); visibility: hidden; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent); }
-.hc-make__sheet[data-was="true"] { visibility: visible; animation: hc-leave 1700ms var(--ease-drift) both; }
-.hc-make__sheet[data-on="true"] { visibility: visible; z-index: 1; -webkit-mask: linear-gradient(100deg, #000 calc(var(--wash) - 70%), transparent var(--wash)); mask: linear-gradient(100deg, #000 calc(var(--wash) - 70%), transparent var(--wash)); animation: hc-wash 2600ms var(--ease-drift) both; }
+.hc-make__sheet[data-was="true"] { visibility: visible; animation: hc-leave 900ms var(--ease-drift) both; }
+.hc-make__sheet[data-on="true"] { visibility: visible; z-index: 1; -webkit-mask: linear-gradient(100deg, #000 calc(var(--wash) - 70%), transparent var(--wash)); mask: linear-gradient(100deg, #000 calc(var(--wash) - 70%), transparent var(--wash)); animation: hc-wash 1200ms var(--ease-drift) both; }
 .hc-make__sheet[data-first="true"] { animation: none; }
 @keyframes hc-wash { from { --wash: 0%; } to { --wash: 170%; } }
 .hc-make__sketch { position: absolute; inset: 0; background: radial-gradient(circle, color-mix(in srgb, var(--ink) 13%, transparent) 1px, transparent 1.4px) 2px 2px / 20px 20px; }
 .hc-make__sketch > svg:first-child { position: absolute; inset: 0; stroke: color-mix(in srgb, var(--glow-purple) 55%, var(--ink-muted)); stroke-width: 1.5; }
 .hc-make__sketch svg > rect, .hc-make__sketch svg > path[pathLength] { stroke-dasharray: 1; }
-[data-on="true"] .hc-make__sketch svg > rect, [data-on="true"] .hc-make__sketch svg > path[pathLength] { animation: hc-draw 900ms var(--ease-out) calc(var(--i) * 130ms + 500ms) both; }
+[data-on="true"] .hc-make__sketch svg > rect, [data-on="true"] .hc-make__sketch svg > path[pathLength] { animation: hc-draw 500ms var(--ease-out) calc(var(--i) * 50ms + 300ms) both; }
 @keyframes hc-draw { from { stroke-dashoffset: 1; opacity: 0; } 10% { opacity: 1; } to { stroke-dashoffset: 0; } }
 .hc-make__pick { stroke: var(--glow-purple); } .hc-make__grip { fill: var(--surface); }
 .hc-make__size { position: absolute; left: 426px; top: 324px; padding: 3px 8px; border-radius: 6px; background: var(--glow-purple); color: #111413; font: 500 12px/16px var(--font-mono); }
 .hc-make__hand { position: absolute; left: 574px; top: 306px; color: var(--ink); }
-[data-on="true"] .hc-make__pick, [data-on="true"] .hc-make__size { animation: hc-show-up 300ms var(--ease-out) 3600ms both; }
-[data-on="true"] .hc-make__hand { animation: hc-reach 1100ms var(--ease-drift) 2600ms both; }
+[data-on="true"] .hc-make__pick, [data-on="true"] .hc-make__size { animation: hc-show-up 250ms var(--ease-out) 2000ms both; }
+[data-on="true"] .hc-make__hand { animation: hc-reach 600ms var(--ease-drift) 1400ms both; }
 @keyframes hc-show-up { from { opacity: 0; } }
 @keyframes hc-reach { from { opacity: 0; transform: translate(-190px, -130px); } 20% { opacity: 1; } }
 .hc-make__code { position: absolute; inset: 0; padding: 26px 24px; background: var(--surface-inset); font: 500 13.5px/20.5px var(--font-mono); white-space: pre; }
 .hc-make__code div { display: flex; } .hc-make__code i { width: 34px; color: color-mix(in srgb, var(--ink-muted) 55%, transparent); font-style: normal; }
 .hc-make__code b { font-weight: inherit; color: color-mix(in srgb, var(--glow-purple) 78%, var(--ink)); } .hc-make__code b[data-k="green"] { color: color-mix(in srgb, var(--glow-green) 74%, var(--ink)); } .hc-make__code b[data-k="orange"] { color: color-mix(in srgb, var(--glow-orange) 78%, var(--ink)); }
-[data-on="true"] .hc-make__code span { animation: hc-type 260ms steps(14) calc(var(--i) * 170ms + 900ms) both; }
+[data-on="true"] .hc-make__code span { animation: hc-type 160ms steps(14) calc(var(--i) * 80ms + 300ms) both; }
 @keyframes hc-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 .hc-make__nav { position: absolute; inset: 18px 24px auto; height: 28px; display: flex; align-items: center; gap: 22px; font-size: 13px; color: var(--ink-muted); }
 .hc-make__nav b { margin-right: auto; font-size: 18px; letter-spacing: -0.03em; color: var(--ink); } .hc-make__nav em { position: relative; width: 28px; height: 28px; margin-left: 24px; border-radius: 50%; background: var(--action); color: var(--on-action); font-style: normal; }
@@ -427,7 +427,7 @@ a.hc-box:hover .hc-box__go { color: var(--ink); }
 .hc-make__buy { position: absolute; left: 348px; top: 68px; width: 228px; } .hc-make__buy strong { display: block; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.035em; } .hc-make__buy > b { display: block; margin-top: 8px; font-size: 17px; line-height: 24px; font-weight: 500; } .hc-make__buy p { margin: 12px 0 0; font-size: 14px; line-height: 21px; color: var(--ink-muted); }
 .hc-make__dots { display: flex; gap: 10px; margin-top: 16px; } .hc-make__dots i { width: 26px; height: 26px; border-radius: 50%; background: #ffc46b; } .hc-make__dots i:nth-child(2) { background: #e9ecea; } .hc-make__dots i:nth-child(3) { background: #3d4144; } .hc-make__dots i:first-child { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--ink); }
 .hc-make__add { position: relative; height: 46px; margin-top: 24px; border-radius: 12px; background: var(--glow-green); color: #0b1410; font-size: 15px; font-weight: 600; box-shadow: 0 4px 0 color-mix(in srgb, var(--glow-green) 55%, #000); } .hc-make__add span { position: absolute; inset: 0; display: grid; place-items: center; } .hc-make__add span:first-child { opacity: 0; }
-[data-on="true"] .hc-make__add { animation: hc-tap 360ms var(--ease-out) 4300ms; } [data-on="true"] .hc-make__add span:first-child, [data-on="true"] .hc-make__nav u:first-child { animation: hc-leave 120ms linear 4440ms backwards; } [data-on="true"] .hc-make__add span:last-child, [data-on="true"] .hc-make__nav u:last-child { animation: hc-show-up 200ms var(--ease-out) 4440ms backwards; }
+[data-on="true"] .hc-make__add { animation: hc-tap 300ms var(--ease-out) 1900ms; } [data-on="true"] .hc-make__add span:first-child, [data-on="true"] .hc-make__nav u:first-child { animation: hc-leave 120ms linear 2020ms backwards; } [data-on="true"] .hc-make__add span:last-child, [data-on="true"] .hc-make__nav u:last-child { animation: hc-show-up 200ms var(--ease-out) 2020ms backwards; }
 @keyframes hc-tap { 40% { transform: translateY(4px); box-shadow: 0 0 0 color-mix(in srgb, var(--glow-green) 55%, #000); } }
 @keyframes hc-leave { from { opacity: 1; } to { opacity: 0; } }
 /* the headline carries the steps: the line being made is the one that is lit */
