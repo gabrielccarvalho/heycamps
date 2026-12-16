@@ -16,6 +16,7 @@ export const PAGES = [{ label: "About", href: "/about" }]
 export const CAREER: TimelineEntry[] = [
   {
     company: "Fetchly Labs",
+    logo: "/img/companies/fetchly.webp",
     role: "Software Engineer",
     year: "2024",
     period: "Nov 2024 – now",
@@ -29,6 +30,7 @@ export const CAREER: TimelineEntry[] = [
   },
   {
     company: "Boa Vista",
+    logo: "/img/companies/boa-vista.webp",
     role: "Software Engineer",
     year: "2021",
     period: "Nov 2021 – Jul 2023",
@@ -43,6 +45,7 @@ export const CAREER: TimelineEntry[] = [
   },
   {
     company: "Cantoo",
+    logo: "/img/companies/cantoo.webp",
     role: "Software Engineer",
     year: "2020",
     period: "Jun 2020 – Oct 2021",
@@ -57,6 +60,7 @@ export const CAREER: TimelineEntry[] = [
   },
   {
     company: "UFRN",
+    logo: "/img/companies/ufrn.webp",
     role: "Software Engineer Intern",
     year: "2020",
     period: "Mar – Jun 2020",
@@ -68,6 +72,7 @@ export const CAREER: TimelineEntry[] = [
   },
   {
     company: "iFeira",
+    logo: "/img/companies/ifeira.webp",
     role: "Software Engineer Intern",
     year: "2019",
     period: "Aug – Nov 2019",

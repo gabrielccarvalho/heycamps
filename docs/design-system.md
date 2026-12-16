@@ -206,7 +206,7 @@ Base unit 4px.
 | Token           | Value  | Use                                                                      |
 | :-------------- | :----- | :----------------------------------------------------------------------- |
 | `--radius-sm`   | 6px    | Timeline stops                                                           |
-| `--radius-md`   | 10px   | Buttons. Small ones use 8px                                              |
+| `--radius-md`   | 10px   | Buttons and company logos. Small buttons use 8px                         |
 | `--radius-lg`   | 14px   | Tiles, nav, menu sheet                                                   |
 | `--radius-full` | 9999px | Defined for dots and chips, not used                                     |
 | `--content`     | 64rem  | Widest the content gets                                                  |
@@ -431,6 +431,7 @@ A rail of squares from now into the past, lit as far as the reader has scrolled.
 | Field                      | Notes                                                                                    |
 | :------------------------- | :--------------------------------------------------------------------------------------- |
 | `company`, `role`, `place` | Company in `heading`, the role below it in full ink, then the place in muted `small`     |
+| `logo`                     | Square company logo, left of the name. See [images](#logo-icons-and-images)              |
 | `year`                     | When it began, in muted `heading` beside the rail. Hidden on phones                      |
 | `period`                   | Shown as written: "Nov 2024 – now". Always include the year, since phones show only this |
 | `highlight`                | The one thing to remember about the role                                                 |
@@ -522,8 +523,11 @@ When drawing a scene:
 | :------------- | :----------------- | :----- |
 | Project screen | 1210 × 743         | WebP   |
 | Portrait       | 800 × 800          | WebP   |
+| Company logo   | 100 × 100          | WebP   |
 | Share image    | 1200 × 630         | PNG    |
 | App icons      | 192 and 180 square | PNG    |
+
+**Company logos.** In `apps/web/public/img/companies`, shown as 48px squares with `--radius-md` corners and a `--border` outline, so light logos keep their edge on a light page. Keep their own colors and background. The company name is always beside them, so `alt` is empty.
 
 ## CSS conventions
 

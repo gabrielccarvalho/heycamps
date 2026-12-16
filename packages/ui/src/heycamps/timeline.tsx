@@ -5,6 +5,8 @@ import { cn } from "@workspace/ui/lib/utils"
 
 export type TimelineEntry = {
   company: string
+  /** A square picture, at least 96px wide. */
+  logo: string
   role: string
   /** The year it began, beside the rail. Hidden on phones, so `period` has to name it too. */
   year: string
@@ -38,9 +40,14 @@ function Timeline({
               <p className="small">{it.period}</p>
             </div>
             <div className="hc-line__what">
-              <h3 className="heading">{it.company}</h3>
-              <p className="hc-line__role body">{it.role}</p>
-              <p className="small">{it.place}</p>
+              <div className="hc-line__head">
+                <img src={it.logo} alt="" width={48} height={48} />
+                <div>
+                  <h3 className="heading">{it.company}</h3>
+                  <p className="hc-line__role body">{it.role}</p>
+                  <p className="small">{it.place}</p>
+                </div>
+              </div>
               <p className="hc-line__high lead">{it.highlight}</p>
               {it.notes && (
                 <ul className="body">
