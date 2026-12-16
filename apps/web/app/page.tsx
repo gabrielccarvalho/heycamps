@@ -1,4 +1,5 @@
 import { Companies } from "@workspace/ui/heycamps/companies"
+import { Lit } from "@workspace/ui/heycamps/lit"
 import { Orbit } from "@workspace/ui/heycamps/orbit"
 import { Services } from "@workspace/ui/heycamps/services"
 
@@ -16,8 +17,10 @@ export default function Page() {
       <div className="w part" id="services">
         <Services items={SERVICES} />
       </div>
-      <section className="w part" id="work">
-        <h2 className="display hc-arrive">Things I’ve shipped</h2>
+      <section className="w part over" id="work">
+        <h2 className="display hc-arrive">
+          Things I’ve <Lit tone="yellow">shipped</Lit>
+        </h2>
         <p className="lead hc-arrive">
           Each one went the whole way, from sketch to live product.
         </p>

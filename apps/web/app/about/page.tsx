@@ -1,10 +1,12 @@
 import type { Metadata, ResolvingMetadata } from "next"
 import Image from "next/image"
 
-import { Profile } from "@workspace/ui/heycamps/profile"
+import { Button } from "@workspace/ui/heycamps/button"
+import { Lit } from "@workspace/ui/heycamps/lit"
+import { Portrait } from "@workspace/ui/heycamps/portrait"
 import { Timeline } from "@workspace/ui/heycamps/timeline"
 
-import { CAREER, INTRO } from "@/lib/content"
+import { CAREER } from "@/lib/content"
 
 const description =
   "Gabe Carvalho, software engineer in Natal, Brazil. Five years of web and mobile products for e-commerce, fintech and education."
@@ -26,25 +28,44 @@ export async function generateMetadata(
 export default function Page() {
   return (
     <main id="main">
-      <div className="w intro">
-        <Profile
-          photo={
-            <Image
-              src="/img/about/me.webp"
-              alt="Pixel-art portrait of Gabe at a café"
-              width={400}
-              height={400}
-              priority
-            />
-          }
-          title={INTRO.title}
-          lead={INTRO.lead}
-          facts={INTRO.facts}
-        />
-      </div>
+      <section className="w intro" id="intro">
+        <Portrait>
+          <Image
+            src="/img/about/me.webp"
+            alt="Pixel-art portrait of Gabe at a café"
+            width={800}
+            height={800}
+            priority
+          />
+        </Portrait>
+        <div>
+          <h1 className="display">
+            Hi, I’m <Lit tone="orange">Gabe</Lit>
+          </h1>
+          <p className="lead">
+            I’m a software engineer in Natal, Brazil. For more than five years
+            I’ve built web and mobile products for e-commerce, fintech and
+            education companies in Brazil, France and the US.
+          </p>
+          <div className="row">
+            <Button href="#contact" arrow>
+              Start a project
+            </Button>
+            <Button href="/#work" variant="secondary">
+              See my work
+            </Button>
+          </div>
+        </div>
+      </section>
       <section className="w part" id="career">
-        <h2 className="display hc-arrive">Where I’ve worked</h2>
-        <Timeline items={CAREER} />
+        <Timeline
+          title={
+            <>
+              Where I’ve <Lit>worked</Lit>
+            </>
+          }
+          items={CAREER}
+        />
       </section>
     </main>
   )

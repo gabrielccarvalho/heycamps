@@ -35,6 +35,9 @@ type Aim = {
   open: number
 }
 
+// The canvas paints this much stronger and .hc-air fades it back: faint paint rounds into visible rings.
+const GAIN = 4
+
 // One light behind the whole page. It moves and changes hue between sections, and squares show faintly where it falls.
 function Atmosphere({ stops }: { stops: AtmosphereStop[] }) {
   const ref = React.useRef<HTMLCanvasElement>(null)
@@ -189,10 +192,11 @@ function Atmosphere({ stops }: { stops: AtmosphereStop[] }) {
       tx.fillRect(0, 0, grid.width, grid.height)
 
       ctx.clearRect(0, 0, el.width, el.height)
-      ctx.globalAlpha = (dark ? 0.05 : 0.065) + 0.02 * now.open
+      ctx.globalAlpha = GAIN * ((dark ? 0.05 : 0.065) + 0.02 * now.open)
       ctx.imageSmoothingQuality = "high"
       ctx.drawImage(glow, 0, 0, el.width, el.height)
-      ctx.globalAlpha = (dark ? 0.04 : 0.08) + (dark ? 0.06 : 0.08) * now.open
+      ctx.globalAlpha =
+        GAIN * ((dark ? 0.04 : 0.08) + (dark ? 0.06 : 0.08) * now.open)
       ctx.drawImage(grid, 0, 0)
       ctx.globalAlpha = 1
     }

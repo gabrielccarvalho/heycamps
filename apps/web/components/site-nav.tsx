@@ -51,7 +51,7 @@ export function SiteNav() {
           links={SECTIONS.map((s) => ({
             label: s.label,
             href: s.id === "contact" ? "#contact" : `/#${s.id}`,
-            current: here === s.id,
+            current: pathname === "/" && here === s.id,
           }))}
           pages={PAGES.map((p) => ({ ...p, current: pathname === p.href }))}
         />

@@ -13,27 +13,41 @@ body{margin:0;background:var(--ground);color:var(--ink);-webkit-font-smoothing:a
 .hero .lead{margin:var(--space-6) 0 0;color:var(--ink-muted);text-wrap:pretty}
 .hero .lead,.part>.lead,.intro .lead,.hc-contact__text{font-family:var(--font-mono);font-size:16px;line-height:26px;letter-spacing:normal}
 .row{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-8)}
-.part{margin-top:var(--space-64)}
-.intro{padding-top:clamp(8rem,17svh,12rem)}
+.part{margin-top:var(--space-40)}
+.intro{display:grid;grid-template-columns:minmax(0,27fr) minmax(0,31fr);align-items:center;column-gap:clamp(4rem,9vw,6rem);padding-top:clamp(9rem,20svh,13rem)}
+/* the hero's four lights, without its floor */
+.intro{position:relative;isolation:isolate}
+.intro::before{content:"";position:absolute;z-index:-1;top:0;bottom:calc(-1*var(--space-40));left:calc(50% - 50vw);width:100vw;pointer-events:none;background:
+radial-gradient(max(34vw,15rem) 46% at 8% 54%,var(--lit-purple)),radial-gradient(max(34vw,15rem) 50% at 36% 58%,var(--lit-orange)),radial-gradient(max(30vw,13rem) 46% at 64% 54%,var(--lit-yellow)),radial-gradient(max(34vw,15rem) 46% at 92% 54%,var(--lit-green));
+--lit-purple:color-mix(in srgb,var(--glow-purple) 22%,transparent),color-mix(in srgb,var(--glow-purple) 17%,transparent) 20%,color-mix(in srgb,var(--glow-purple) 5%,transparent) 55%,transparent;
+--lit-orange:color-mix(in srgb,var(--glow-orange) 30%,transparent),color-mix(in srgb,var(--glow-orange) 17%,transparent) 20%,color-mix(in srgb,var(--glow-orange) 5%,transparent) 55%,transparent;
+--lit-yellow:color-mix(in srgb,var(--glow-yellow) 18%,transparent),color-mix(in srgb,var(--glow-yellow) 10%,transparent) 20%,color-mix(in srgb,var(--glow-yellow) 3%,transparent) 55%,transparent;
+--lit-green:color-mix(in srgb,var(--glow-green) 22%,transparent),color-mix(in srgb,var(--glow-green) 17%,transparent) 20%,color-mix(in srgb,var(--glow-green) 5%,transparent) 55%,transparent}
+.intro h1{margin:0}.intro .lead{margin:var(--space-6) 0 0;color:var(--ink-muted);text-wrap:pretty}
 .met{margin-top:var(--space-12)}
 main{overflow-x:clip}
-.met+.part,.intro+.part{margin-top:var(--space-40)}
-.end{margin-top:var(--space-40)}
+.end{margin-top:var(--space-12)}
 .part>h2{margin:0;text-wrap:balance}
 .part>.lead{margin:var(--space-6) 0 0;color:var(--ink-muted)}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-4) var(--space-8);padding-top:var(--space-24);padding-bottom:var(--space-12);color:var(--ink-muted)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-4) var(--space-8);padding-top:var(--space-12);padding-bottom:var(--space-12);color:var(--ink-muted)}
 .foot div{display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-6)}
+/* 44px to press, whatever the word */
+.foot a{position:relative}
+.foot a::after{content:"";position:absolute;top:-12px;bottom:-12px;left:50%;width:max(100% + 24px,44px);transform:translateX(-50%)}
 .hero .hc-make{margin-top:var(--space-8)}
-.part>.hc-orbit,.part>.hc-line{margin-top:var(--space-16)}
+/* the title stands over the middle of the ring */
+.over>:is(h2,.lead){text-align:center}
+.over>.hc-orbit{margin-top:var(--space-8)}
 @media(max-width:760px){
 .w{padding-left:var(--space-4);padding-right:var(--space-4)}
 /* the screen stays beside the headline and runs off the right edge */
 .hero{min-height:0;padding-bottom:17rem}.hero .hc-far__sky{top:auto;height:44rem}
 .hero .w{position:relative;grid-template-columns:minmax(0,1fr);padding-top:8.5rem}
 .say{position:relative;z-index:1;max-width:33rem}
-.hero .hc-make{--s:.5;position:absolute;left:max(258px,54%);top:7.25rem;margin:0}
+.hero .hc-make{--s:.5;position:absolute;left:max(276px,56%);top:7.25rem;margin:0}
 .hero .lead{margin-top:var(--space-12)}
-.intro{padding-top:8.5rem}
-h1.display{font-size:44px;line-height:48px}.hero h1.display{font-size:38px;line-height:44px}
-.part{margin-top:var(--space-40)}.met+.part,.intro+.part{margin-top:var(--space-24)}.part>.hc-orbit,.part>.hc-line{margin-top:var(--space-8)}}
+.intro::before{bottom:auto;height:34rem}
+.intro{grid-template-columns:minmax(0,1fr);row-gap:var(--space-16);padding-top:9rem}.intro .hc-portrait{width:min(76%,20rem);margin:0 auto}
+.display{font-size:44px;line-height:48px}.hero h1.display{font-size:38px;line-height:44px}
+.part{margin-top:var(--space-24)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

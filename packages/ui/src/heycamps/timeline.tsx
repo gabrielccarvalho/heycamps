@@ -1,41 +1,60 @@
 import * as React from "react"
 
+import { TONES } from "@workspace/ui/lib/paint"
 import { cn } from "@workspace/ui/lib/utils"
 
 export type TimelineEntry = {
   company: string
   role: string
+  /** The year it began, set large beside the rail. */
+  year: string
   /** Shown as written, e.g. "Nov 2024 – now". */
   period: string
   place: string
-  notes: string[]
+  /** The one thing to remember about this role. */
+  highlight: string
+  notes?: string[]
 }
 
-// Roles down a thin rail, newest first, each with a few lines on what got done.
+// One rail of squares from now into the past, lit as far as the reader has come, with a stop for every role.
 function Timeline({
+  title,
   items,
   className,
   ...props
-}: React.ComponentProps<"ol"> & { items: TimelineEntry[] }) {
+}: Omit<React.ComponentProps<"div">, "title"> & {
+  /** Stands at the top of the rail, in line with the roles. */
+  title: React.ReactNode
+  items: TimelineEntry[]
+}) {
   return (
-    <ol className={cn("hc-line", className)} {...props}>
-      {items.map((it) => (
-        <li key={it.company + it.period} className="hc-arrive">
-          <div className="hc-line__head">
-            <h3 className="heading">{it.company}</h3>
-            <p className="small">
-              {it.role} · {it.period}
-            </p>
-            <p className="caption">{it.place}</p>
-          </div>
-          <ul className="body">
-            {it.notes.map((n) => (
-              <li key={n}>{n}</li>
-            ))}
-          </ul>
-        </li>
-      ))}
-    </ol>
+    <div className={cn("hc-line", className)} {...props}>
+      <h2 className="hc-line__title display hc-arrive">{title}</h2>
+      <ol>
+        {items.map((it, i) => (
+          <li key={it.company + it.period} data-tone={TONES[Math.min(i, 3)]}>
+            <div className="hc-line__when">
+              <p className="title">{it.year}</p>
+              <p className="small">{it.period}</p>
+            </div>
+            <div className="hc-line__what">
+              <h3 className="title">{it.company}</h3>
+              <p className="small">
+                {it.role}, {it.place}
+              </p>
+              <p className="hc-line__high lead">{it.highlight}</p>
+              {it.notes && (
+                <ul className="body">
+                  {it.notes.map((n) => (
+                    <li key={n}>{n}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   )
 }
 

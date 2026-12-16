@@ -1,6 +1,5 @@
 import type { AtmosphereStop } from "@workspace/ui/heycamps/atmosphere"
 import type { OrbitItem } from "@workspace/ui/heycamps/orbit"
-import type { ProfileFact } from "@workspace/ui/heycamps/profile"
 import type { ServiceItem } from "@workspace/ui/heycamps/services"
 import type { TimelineEntry } from "@workspace/ui/heycamps/timeline"
 
@@ -14,30 +13,15 @@ export const SECTIONS = [
 
 export const PAGES = [{ label: "About", href: "/about" }]
 
-export const INTRO: { title: string; lead: string; facts: ProfileFact[] } = {
-  title: "Hi, I’m Gabe.",
-  lead: "I’m a software engineer in Natal, Brazil. For more than five years I’ve built web and mobile products for e-commerce, fintech and education companies in Brazil, France and the US.",
-  facts: [
-    { value: "5+ years", label: "shipping web and mobile products" },
-    {
-      value: "Page one",
-      label: "on Google after moving Cantoo from React to Next.js",
-    },
-    {
-      value: "Millions",
-      label: "of people using the credit tools I worked on at Boa Vista",
-    },
-  ],
-}
-
 export const CAREER: TimelineEntry[] = [
   {
     company: "Fetchly Labs",
     role: "Software Engineer",
+    year: "2024",
     period: "Nov 2024 – now",
     place: "Austin, US (remote)",
+    highlight: "Fast Shopify and Next.js storefronts for e-commerce brands.",
     notes: [
-      "Build fast Shopify and Next.js storefronts for e-commerce brands.",
       "Write custom Shopify features in Liquid and the Shopify APIs that lift conversion.",
       "Lead code reviews and mentor junior engineers.",
     ],
@@ -45,37 +29,43 @@ export const CAREER: TimelineEntry[] = [
   {
     company: "Boa Vista",
     role: "Software Engineer",
+    year: "2021",
     period: "Nov 2021 – Jul 2023",
     place: "São Paulo, Brazil (remote)",
+    highlight:
+      "Debt renegotiation and credit tools used by millions of people.",
     notes: [
       "Built the app’s secure areas in React Native, with biometric login and push notifications.",
       "Brought Google Ads into Consumidor Positivo, opening a new revenue line.",
-      "Worked on debt renegotiation and credit tools used by millions.",
     ],
   },
   {
     company: "Cantoo",
     role: "Software Engineer",
+    year: "2020",
     period: "Jun 2020 – Oct 2021",
     place: "Lille, France (remote)",
-    notes: [
+    highlight:
       "Moved the site from React to Next.js and took it to Google’s first page.",
+    notes: [
       "Built one React Native Web app for app stores, browsers and desktop, for inclusive education.",
     ],
   },
   {
     company: "UFRN",
     role: "Software Engineer Intern",
+    year: "2020",
     period: "Mar – Jun 2020",
     place: "Natal, Brazil",
-    notes: ["Built the React site and charts for a labor quality platform."],
+    highlight: "The React site and charts for a labor quality platform.",
   },
   {
     company: "iFeira",
     role: "Software Engineer Intern",
+    year: "2019",
     period: "Aug – Nov 2019",
     place: "Natal, Brazil",
-    notes: ["Built dashboards and mobile apps for a grocery delivery service."],
+    highlight: "Dashboards and mobile apps for a grocery delivery service.",
   },
 ]
 
@@ -134,12 +124,12 @@ export const PROJECTS: OrbitItem[] = [
     target: "_blank",
     action: "Visit nimbus",
   },
-  // no longer online, so no link
   {
     title: "Adviso",
     tone: "green",
     image: "/img/adviso-1.webp",
     text: "Plain answers from your ad campaigns.",
+    note: "No longer online",
   },
 ]
 
@@ -170,6 +160,26 @@ export const AIR: AtmosphereStop[] = [
     tones: ["purple", "orange"],
     first: [0.2, 0.55],
     second: [0.85, 0.75],
+  },
+  {
+    id: "intro",
+    tones: ["orange", "yellow"],
+    first: [0.2, 0.5],
+    second: [0.9, 0.95],
+  },
+  {
+    id: "career",
+    at: 0.15,
+    tones: ["green", "yellow"],
+    first: [0.9, 0.4],
+    second: [0.1, 0.8],
+  },
+  {
+    id: "career",
+    at: 0.8,
+    tones: ["orange", "purple"],
+    first: [0.85, 0.5],
+    second: [0.15, 0.75],
   },
   {
     id: "contact",

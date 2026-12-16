@@ -64,7 +64,7 @@ function write(
     base = rgb(ctx, style.getPropertyValue("--line"))
     pairs = words.map((w) =>
       [w.tone, NEXT[w.tone]].map((n) =>
-        rgb(ctx, style.getPropertyValue("--glow-" + n))
+        rgb(ctx, style.getPropertyValue("--cell-" + n))
       )
     )
   }
@@ -296,7 +296,7 @@ const silk: Draw = (ctx, w, ht, t, c) => {
 const skyline: Draw = (ctx, w, ht, t, c) => {
   const nx = 19
   const ny = 11
-  const s = Math.max(0.6, Math.min(0.95, w / 620, ht / 370))
+  const s = Math.max(0.4, Math.min(0.95, w / 620, ht / 370))
   const a = 17 * s
   const b = 8.6 * s
   const gap = 0.14

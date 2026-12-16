@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 
 import { Atmosphere } from "@workspace/ui/heycamps/atmosphere"
 import { Contact } from "@workspace/ui/heycamps/contact"
+import { Lit } from "@workspace/ui/heycamps/lit"
 import { TextLink } from "@workspace/ui/heycamps/text-link"
 
 import "@workspace/ui/globals.css"
@@ -62,7 +63,16 @@ export default function RootLayout({
           </a>
           <SiteNav />
           {children}
-          <Contact className="end" id="contact" email={EMAIL}>
+          <Contact
+            className="end"
+            id="contact"
+            email={EMAIL}
+            title={
+              <>
+                Tell me what you are <Lit tone="purple">building</Lit>
+              </>
+            }
+          >
             A few lines are enough to start.
           </Contact>
           <footer className="w foot small">

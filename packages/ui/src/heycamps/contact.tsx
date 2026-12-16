@@ -247,7 +247,7 @@ function Contact({
   /** Leads somewhere other than the email, such as a booking page. */
   href?: string
   label?: string
-  title?: string
+  title?: React.ReactNode
   action?: string
   /** What the key says, three or four letters. */
   word?: string
@@ -310,7 +310,7 @@ function Contact({
       </div>
       <div className="hc-contact__body">
         <p className="hc-contact__label label">{label}</p>
-        <h2 className="hc-contact__title title">{title}</h2>
+        <h2 className="hc-contact__title display">{title}</h2>
         {children && <p className="hc-contact__text lead">{children}</p>}
         <div className="hc-contact__row">
           <Button

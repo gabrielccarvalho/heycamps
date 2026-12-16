@@ -109,11 +109,11 @@ function Nav({
     }
   }, [open])
 
-  const item = (l: NavLink) => (
+  const item = (l: NavLink, here: "page" | "location") => (
     <li key={l.href + l.label}>
       <a
         href={l.href}
-        aria-current={l.current ? "page" : undefined}
+        aria-current={l.current ? here : undefined}
         onClick={() => setOpen(false)}
       >
         {l.label}
@@ -122,9 +122,9 @@ function Nav({
   )
   const list = (
     <>
-      {links.map(item)}
+      {links.map((l) => item(l, "location"))}
       {pages.length > 0 && <li className="hc-nav__gap" aria-hidden />}
-      {pages.map(item)}
+      {pages.map((l) => item(l, "page"))}
     </>
   )
 
@@ -172,6 +172,10 @@ function Nav({
       {open && (
         <nav className="hc-nav__sheet" aria-label="Main">
           <ul className="heading">{list}</ul>
+          <div className="hc-nav__theme small">
+            Theme
+            <ThemeKey onChange={onThemeChange} />
+          </div>
         </nav>
       )}
     </header>

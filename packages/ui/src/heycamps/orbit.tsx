@@ -27,6 +27,8 @@ export type OrbitItem = {
   target?: "_blank"
   /** Defaults to "Visit" and the title. */
   action?: string
+  /** Takes the button's place when there is no live site. */
+  note?: string
   tone?: Tone
 }
 
@@ -41,6 +43,8 @@ type Ctl = {
   drag?: boolean
   over?: boolean
   still?: boolean
+  front: number
+  onFront?: (i: number) => void
   draw: Draw
 }
 
@@ -64,7 +68,7 @@ function circle(ctl: Ctl): Draw {
       : Math.min(few ? 1.18 : 1, w / (few ? 1000 : 1180))
     const dt = Math.min(Math.max(t - last, 0), 0.1)
     last = t
-    // turning: a held angle, a throw, a chosen project, or a slow drift that lingers on each screen
+    // turning: a held angle, a chosen project, or a slow drift that lingers on each screen
     if (ctl.drag) ctl.rest = t + 5
     else if (ctl.goal != null) {
       const gap = ctl.goal - ctl.angle
@@ -74,10 +78,6 @@ function circle(ctl: Ctl): Draw {
         ctl.goal = null
       }
       ctl.rest = t + 14
-    } else if (Math.abs(ctl.push) > 0.02) {
-      ctl.angle += ctl.push * dt
-      ctl.push *= Math.pow(0.12, dt)
-      ctl.rest = t + 5
     } else if (t > ctl.rest && !ctl.over) {
       const off = Math.abs(ctl.angle / turn - Math.round(ctl.angle / turn)) * 2
       ctl.ease += (1 - ctl.ease) * dt * 1.4
@@ -175,6 +175,11 @@ function circle(ctl: Ctl): Draw {
       }
     }
     ctx.globalAlpha = 1
+    const front = seats.reduce((a, s, i) => (s.f > seats[a]!.f ? i : a), 0)
+    if (front !== ctl.front) {
+      ctl.front = front
+      ctl.onFront?.(front)
+    }
     ctl.pool.forEach((el, i) => {
       if (!el) return
       const q = seats[i]!
@@ -202,6 +207,7 @@ function create(tones: Tone[]) {
     ease: 0,
     rest: 8,
     goal: null,
+    front: 0,
   } as unknown as Ctl
   ctl.draw = circle(ctl)
   return ctl
@@ -215,6 +221,7 @@ function Orbit({
 }: React.ComponentProps<"div"> & { items: OrbitItem[] }) {
   const box = React.useRef<HTMLDivElement>(null)
   const keep = React.useRef<Ctl>(null)
+  const [front, setFront] = React.useState(0)
   const tones = items.map((it, i) => it.tone ?? TONES[i % 4]!)
   const tonesKey = tones.join()
 
@@ -255,6 +262,7 @@ function Orbit({
     let moved = false
     let id: number | null = null
     ctl.still = stillMotion()
+    ctl.onFront = setFront
     function repaint() {
       if (ctl.still)
         el.querySelector("canvas")?.dispatchEvent(new Event("hc-paint"))
@@ -304,7 +312,18 @@ function Orbit({
       if (!moved && e.type === "pointerup") {
         const hit = !target.closest("a") && target.closest(".hc-orbit__item")
         if (hit) face(ctl.pool.indexOf(hit as HTMLElement))
-      } else if (e.timeStamp - lastT > 90) ctl.push = 0
+      } else if (moved) {
+        // lands on a screen: a fifth of the way there, or a throw, is enough to reach the next one
+        const turn = (Math.PI * 2) / ctl.tones.length
+        const carry = e.timeStamp - lastT > 90 ? 0 : ctl.push * 0.8
+        const way = (ctl.angle + carry - start) / turn
+        ctl.goal =
+          (Math.round(start / turn) +
+            Math.sign(way) * Math.ceil(Math.abs(way) - 0.2)) *
+          turn
+        ctl.push = 0
+        repaint()
+      }
     }
     // letting go of a throw over a button must not open it
     function click(e: MouseEvent) {
@@ -352,6 +371,12 @@ function Orbit({
             onBlur={() => {
               control().over = false
             }}
+            onMouseEnter={() => {
+              control().over = true
+            }}
+            onMouseLeave={() => {
+              control().over = false
+            }}
           >
             <div className="hc-orbit__shot" aria-hidden>
               {it.image ? (
@@ -367,21 +392,13 @@ function Orbit({
                 />
               )}
             </div>
-            <div
-              className="hc-orbit__say"
-              onMouseEnter={() => {
-                control().over = true
-              }}
-              onMouseLeave={() => {
-                control().over = false
-              }}
-            >
+            <div className="hc-orbit__say">
               <div>
                 <div>
                   <h3 className="title">{it.title}</h3>
                   <p className="body">{it.text}</p>
                 </div>
-                {it.href && (
+                {it.href ? (
                   <Button
                     variant="secondary"
                     href={it.href}
@@ -393,12 +410,30 @@ function Orbit({
                   >
                     {it.action ?? `Visit ${it.title}`}
                   </Button>
+                ) : (
+                  it.note && <p className="small">{it.note}</p>
                 )}
               </div>
             </div>
           </article>
         ))}
       </div>
+      <ul className="hc-orbit__pick small">
+        {items.map((it, i) => (
+          <li key={it.title}>
+            <button
+              type="button"
+              aria-pressed={front === i}
+              style={
+                { "--hc-a": `var(--glow-${tones[i]})` } as React.CSSProperties
+              }
+              onClick={() => face(i)}
+            >
+              {it.title}
+            </button>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
