@@ -32,7 +32,7 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://heycamps.dev"),
-  title,
+  title: { default: title, template: `%s · ${title}` },
   description,
   openGraph: { title, description, siteName: title, type: "website" },
   twitter: { card: "summary_large_image", title, description },

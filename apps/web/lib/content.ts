@@ -1,5 +1,6 @@
 import type { AtmosphereStop } from "@workspace/ui/heycamps/atmosphere"
 import type { OrbitItem } from "@workspace/ui/heycamps/orbit"
+import type { ProfileFact } from "@workspace/ui/heycamps/profile"
 import type { ServiceItem } from "@workspace/ui/heycamps/services"
 
 export const EMAIL = "gabrielccarvalhopro@gmail.com"
@@ -11,6 +12,22 @@ export const SECTIONS = [
 ]
 
 export const PAGES = [{ label: "About", href: "/about" }]
+
+export const INTRO: { title: string; lead: string; facts: ProfileFact[] } = {
+  title: "Hi, I’m Gabe.",
+  lead: "I’m a software engineer in Natal, Brazil. For more than five years I’ve built web and mobile products for e-commerce, fintech and education companies in Brazil, France and the US.",
+  facts: [
+    { value: "5+ years", label: "shipping web and mobile products" },
+    {
+      value: "Page one",
+      label: "on Google after moving Cantoo from React to Next.js",
+    },
+    {
+      value: "Millions",
+      label: "of people using the credit tools I worked on at Boa Vista",
+    },
+  ],
+}
 
 export const SOCIAL = [
   { label: "GitHub", href: "https://github.com/gabrielccarvalho" },

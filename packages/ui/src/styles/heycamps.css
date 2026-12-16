@@ -384,6 +384,21 @@ a.hc-box:hover .hc-box__go { color: var(--ink); }
 }
 @media (min-width: 761px) { .hc-nav__sheet { display: none; } }
 
+/* Profile */
+.hc-profile { display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: var(--space-12); align-items: start; }
+.hc-profile__photo { overflow: hidden; aspect-ratio: 1; border-radius: var(--radius-lg); background: var(--surface-inset); box-shadow: var(--shadow-box); }
+.hc-profile__photo > img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.hc-profile h1 { margin: 0; text-wrap: balance; }
+.hc-profile .lead { margin: var(--space-6) 0 0; color: var(--ink-muted); text-wrap: pretty; }
+.hc-profile__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin: var(--space-12) 0 0; padding-top: var(--space-6); border-top: 1px solid var(--line); }
+.hc-profile__facts dt { color: var(--ink); }
+.hc-profile__facts dd { margin: var(--space-2) 0 0; color: var(--ink-muted); text-wrap: pretty; }
+@media (max-width: 760px) {
+  .hc-profile { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+  .hc-profile__photo { width: 12rem; }
+  .hc-profile__facts { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-8); }
+}
+
 /* Process: sketch, code, live. One screen standing over the horizon; the next stage washes over the last with a very soft edge. */
 @property --wash { syntax: '<percentage>'; inherits: false; initial-value: 170%; }
 .hc-make { --s: 0.86; --tone: var(--glow-purple); min-width: 0; }
