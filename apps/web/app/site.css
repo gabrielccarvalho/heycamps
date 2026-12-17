@@ -11,7 +11,7 @@ body{margin:0;background:var(--ground);color:var(--ink);-webkit-font-smoothing:a
 .hero h1{margin:0;text-wrap:balance}
 .say>.label{margin:0;color:var(--ink-muted)}
 .hero .lead{margin:var(--space-6) 0 0;color:var(--ink-muted);text-wrap:pretty}
-.hero .lead,.part>.lead,.intro .lead,.story>.lead,.hc-contact__text{font-family:var(--font-mono);font-size:16px;line-height:26px;letter-spacing:normal}
+.hero .lead,.part>.lead,.intro .lead,.story>.lead,.story>header>.lead,.hc-contact__text{font-family:var(--font-mono);font-size:16px;line-height:26px;letter-spacing:normal}
 .row{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-8)}
 .free{margin:var(--space-6) 0 0;color:var(--green-ink)}
 .part{margin-top:var(--space-40)}
@@ -34,14 +34,18 @@ main{overflow-x:clip}
 /* a page that opens with its title: the blog and its posts */
 .story{padding-top:clamp(9rem,20svh,13rem)}
 .story h1{margin:0;max-width:14em;text-wrap:balance}
-.story>.lead{max-width:38em;margin:var(--space-6) 0 0;color:var(--ink-muted);text-wrap:pretty}
-.facts{display:flex;flex-wrap:wrap;gap:var(--space-6) var(--space-12);margin:var(--space-12) 0 0}
+.story>.lead,.story>header>.lead{max-width:38em;margin:var(--space-6) 0 0;color:var(--ink-muted);text-wrap:pretty}
+/* the line between a post's header and its text; a picture divides them by itself */
+.story>header{padding-bottom:var(--space-12);border-bottom:1px solid var(--line)}
+.story>header:has(+.cover){padding-bottom:0;border:0}
+.story .hc-tag{margin-bottom:var(--space-6)}
+/* one slot per fact, with the line showing through the gaps */
+.facts{display:flex;flex-wrap:wrap;gap:1px;margin:var(--space-12) 0 0;border-radius:var(--radius-lg);background:var(--line);overflow:hidden}
+.facts>div{flex:1 1 14rem;padding:var(--space-4) var(--space-6);background:var(--surface)}
 .facts dt{color:var(--ink-muted)}.facts dd{margin:var(--space-1) 0 0}
 /* a post: one column, whatever the writing brings */
-.when{margin:0 0 var(--space-4);color:var(--ink-muted)}
 .cover{display:block;width:100%;height:auto;margin-top:var(--space-12);border-radius:var(--radius-lg)}
-.prose{max-width:42rem;margin-top:var(--space-24);color:var(--ink-muted);overflow-wrap:break-word}
-.cover+.prose{margin-top:var(--space-12)}
+.prose{max-width:42rem;margin-top:var(--space-12);color:var(--ink-muted);overflow-wrap:break-word}
 .prose>*{margin:var(--space-6) 0 0;text-wrap:pretty}
 .prose>:first-child{margin-top:0}
 .prose :is(h2,h3,strong,th){color:var(--ink);font-weight:600}
@@ -87,7 +91,7 @@ main{overflow-x:clip}
 .hero .lead{margin-top:var(--space-12)}
 .intro::before{bottom:auto;height:34rem}
 .intro{grid-template-columns:minmax(0,1fr);row-gap:var(--space-16);padding-top:9rem}.intro .hc-portrait{width:min(76%,20rem);margin:0 auto}
-.story{padding-top:9rem}.prose{margin-top:var(--space-16)}.prose pre{padding:var(--space-4)}
+.story{padding-top:9rem}.prose pre{padding:var(--space-4)}
 .display{font-size:44px;line-height:48px}.hero h1.display{font-size:38px;line-height:44px}
 .part,.intro+.part{margin-top:var(--space-24)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

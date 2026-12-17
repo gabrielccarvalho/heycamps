@@ -212,7 +212,7 @@ Base unit 4px.
 | `--radius-sm`   | 6px    | Timeline stops                                                           |
 | `--radius-md`   | 10px   | Buttons and company logos. Small buttons use 8px                         |
 | `--radius-lg`   | 14px   | Tiles, nav, menu sheet                                                   |
-| `--radius-full` | 9999px | Defined for dots and chips, not used                                     |
+| `--radius-full` | 9999px | Chips, such as a post’s tag                                              |
 | `--content`     | 64rem  | Widest the content gets                                                  |
 | `--haze`        | 0.13   | Strength of the glow behind a scene. The active tile uses 1.7 times that |
 
@@ -233,13 +233,13 @@ Base unit 4px.
 | `.hero`             | The first screen of home                                                 |
 | `.end`              | The shared contact section                                               |
 | `.story`            | A page that opens with its title: the blog and its posts                 |
-| `.facts`            | The short list of facts in a project post                                |
+| `.facts`            | One slot per fact in a project post, with a hairline between them        |
 | `.cover`            | The picture between a post's header and its text                         |
 | `.prose`            | The text of a post, in one column of at most 42rem                       |
 | `.foot`             | The footer                                                               |
 
 - Content stays inside `.w`. Scenes run past it to the full window with `width: 100vw; margin-left: calc(50% - 50vw)`. `body` and `main` clip the overflow.
-- Sections have no background, border or divider. `Atmosphere` joins them. The only exceptions are the first screens: `Backdrop` on home and `.intro::before` on About.
+- Sections have no background, border or divider. `Atmosphere` joins them. The exceptions are the first screens (`Backdrop` on home, `.intro::before` on About) and posts, where a hairline closes the header unless a picture does.
 - One bento per page, and never two grids of cards in a row.
 - Alternate loud and quiet. A scene is followed by open space.
 
@@ -439,7 +439,9 @@ The scene acts out the title, so someone who skips the words still gets the poin
 
 ### Posts
 
-The blog's grid: three columns, then two, then one, without a breakpoint. Each card is an optional picture or scene at 16:10, the tag and month in `small`, the title in `heading` and one sentence. The whole card is the link. A card with neither picture nor scene starts with its words at the top of the row.
+The blog's grid: three columns, then two, then one, without a breakpoint. Each post is an `hc-tile`, lit by its `tone`, with an optional picture or scene at 16:10, then its tag and month, the title in `heading` and one sentence. The whole tile is the link and gets a little more light under the pointer. Without a picture or scene, the words sit at the bottom, as in `Services`.
+
+`PostTag` puts the tag in a chip with the date beside it, on tiles and above a post’s title.
 
 `PostFilter` is the row of tags above it, with a square that lights up beside the chosen one, like the project names in `Orbit`. `PostGrid` in `apps/web` joins the two:
 
@@ -620,7 +622,7 @@ const open = true
 - A project adds `project`, with its `client`, its `facts` and, if it has them, a `scene` and a link (`href` and `action`). Copy `octobot.mdx`.
 - Start headings at `##`, because the title is the `h1`.
 - A component can be imported at the top of the file and used in the text.
-- A mistake stops the build and names the file and the field.
+- A mistake in these details stops the build and names the file and the field. Images inside the text aren’t checked, so look at the post once.
 
 ### Add a page
 
@@ -662,7 +664,7 @@ The nav uses plain links, so each page is a full load. If you move it to `next/l
 
 Found while writing this and not fixed.
 
-1. **Tokens nobody uses.** `--space-64`, `--radius-full`, `--shadow-box`, `--focus-ring` and the yellow and purple inks.
+1. **Tokens nobody uses.** `--space-64`, `--shadow-box`, `--focus-ring` and the yellow and purple inks.
 2. **Tailwind `@source` paths.** Two lines in `globals.css` point to `packages/apps` and `packages/components`, which don't exist. The app's own path is one level higher: `../../../../apps`.
 3. **Reduced motion is read once by the canvases.** `Stage`, `Atmosphere`, `Portrait`, `Orbit` and the `Services` word notice a change only after a reload. `Process` follows it live.
 4. **`hc-services__sr` is shared.** `Lit` and `Contact` use it too, so it deserves a general name.

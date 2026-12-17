@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import type { Tone } from "@workspace/ui/lib/paint"
 import { cn } from "@workspace/ui/lib/utils"
 
 export type PostItem = {
@@ -8,8 +9,24 @@ export type PostItem = {
   href: string
   tag: string
   date: string
+  /** Lights the tile. */
+  tone: Tone
   /** A picture or a scene. Without one, the card is only words. */
   media?: React.ReactNode
+}
+
+function PostTag({
+  tag,
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"p"> & { tag: string }) {
+  return (
+    <p className={cn("hc-tag small", className)} {...props}>
+      <span>{tag}</span>
+      {children}
+    </p>
+  )
 }
 
 function Posts({
@@ -20,15 +37,15 @@ function Posts({
   return (
     <ul className={cn("hc-posts", className)} {...props}>
       {items.map((it) => (
-        <li key={it.href}>
+        <li key={it.href} className="hc-tile" data-tone={it.tone}>
           {it.media && <div className="hc-posts__media">{it.media}</div>}
-          <p className="small">
-            {it.tag} · {it.date}
-          </p>
-          <h2 className="heading">
-            <a href={it.href}>{it.title}</a>
-          </h2>
-          <p className="body">{it.text}</p>
+          <div className="hc-posts__say">
+            <PostTag tag={it.tag}>{it.date}</PostTag>
+            <h2 className="heading">
+              <a href={it.href}>{it.title}</a>
+            </h2>
+            <p className="body">{it.text}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -67,4 +84,4 @@ function PostFilter({
   )
 }
 
-export { PostFilter, Posts }
+export { PostFilter, Posts, PostTag }

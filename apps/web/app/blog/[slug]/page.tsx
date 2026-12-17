@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 
 import { Button } from "@workspace/ui/heycamps/button"
 import { Lit } from "@workspace/ui/heycamps/lit"
+import { PostTag } from "@workspace/ui/heycamps/posts"
 
 import { formatDate, getPost, getPosts } from "@/lib/posts"
 
@@ -51,25 +52,26 @@ export default async function Page({ params }: Props) {
   return (
     <main id="main">
       <article className="w story" id="story">
-        <p className="small when">
-          {post.tag} ·{" "}
-          <time dateTime={post.date}>{formatDate(post.date, "day")}</time>
-        </p>
-        <h1 className="display">
-          {lit ? title.slice(0, -lit.length) : title}
-          {lit && <Lit tone={post.tone}>{lit}</Lit>}
-        </h1>
-        <p className="lead">{post.text}</p>
-        {project && (
-          <dl className="facts">
-            {project.facts.map(([term, value]) => (
-              <div key={term}>
-                <dt className="small">{term}</dt>
-                <dd className="body">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
+        <header>
+          <PostTag tag={post.tag}>
+            <time dateTime={post.date}>{formatDate(post.date, "day")}</time>
+          </PostTag>
+          <h1 className="display">
+            {lit ? title.slice(0, -lit.length) : title}
+            {lit && <Lit tone={post.tone}>{lit}</Lit>}
+          </h1>
+          <p className="lead">{post.text}</p>
+          {project && (
+            <dl className="facts">
+              {project.facts.map(([term, value]) => (
+                <div key={term}>
+                  <dt className="small">{term}</dt>
+                  <dd className="body">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </header>
         {image && (
           <Image
             className="cover"
@@ -78,7 +80,7 @@ export default async function Page({ params }: Props) {
             width={1600}
             height={1000}
             sizes="(max-width: 1088px) 100vw, 1024px"
-            priority
+            preload
           />
         )}
         <div className="prose body">
