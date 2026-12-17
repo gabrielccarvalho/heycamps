@@ -10,7 +10,11 @@ import { TAGS, type Post } from "@/lib/tags"
 
 export * from "@/lib/tags"
 
-const FIELDS = "title lit tag date text tone image project".split(" ")
+const FIELDS = {
+  post: "title lit tag date text tone image project".split(" "),
+  image: "src alt".split(" "),
+  project: "client scene facts href action".split(" "),
+}
 const SCENES: Record<CaseItem["scene"], true> = {
   made: true,
   twins: true,
@@ -29,10 +33,14 @@ function check(slug: string, post: Partial<Post> | undefined): Post {
   function need(ok: unknown, field: string, what: string) {
     if (!ok) throw new Error(`content/blog/${slug}.mdx: ${field} ${what}`)
   }
+  function known(it: object, name: keyof typeof FIELDS) {
+    const extra = Object.keys(it).find((key) => !FIELDS[name].includes(key))
+    need(!extra, `${name}.${extra}`, "is not a field")
+  }
+  need(/^[a-z0-9-]+$/.test(slug), "file name", "must be a to z, 0 to 9 and -")
   need(post, "post", "is not exported")
   const it = post as Post
-  const extra = Object.keys(it).find((key) => !FIELDS.includes(key))
-  need(!extra, extra ?? "", "is not a field")
+  known(it, "post")
   need(filled(it.title), "title", "is missing")
   need(TAGS.includes(it.tag), "tag", `must be one of ${TAGS.join(", ")}`)
   need(isDay(it.date), "date", "must be a real day, as YYYY-MM-DD")
@@ -51,15 +59,19 @@ function check(slug: string, post: Partial<Post> | undefined): Post {
   }
   if (it.image) {
     const { src, alt } = it.image
+    known(it.image, "image")
     need(
-      filled(src) && existsSync(path.join(process.cwd(), "public", src)),
+      filled(src) &&
+        src.startsWith("/") &&
+        existsSync(path.join(process.cwd(), "public", src)),
       "image.src",
-      "must be a file in public"
+      "must be a file in public, starting with /"
     )
     need(typeof alt === "string", "image.alt", "is missing")
   }
   if (it.project) {
     const { client, scene, facts, href, action } = it.project
+    known(it.project, "project")
     need(filled(client), "project.client", "is missing")
     need(
       scene === undefined || Object.hasOwn(SCENES, scene),
@@ -68,7 +80,10 @@ function check(slug: string, post: Partial<Post> | undefined): Post {
     )
     need(
       Array.isArray(facts) &&
-        facts.every((fact) => fact.length === 2 && fact.every(filled)),
+        facts.every(
+          (fact) =>
+            Array.isArray(fact) && fact.length === 2 && fact.every(filled)
+        ),
       "project.facts",
       "must be a list of [name, value]"
     )

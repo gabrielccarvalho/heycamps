@@ -18,6 +18,7 @@ const withMDX = createMDX({
         {
           theme: { dark: "github-dark-default", light: "github-light-default" },
           keepBackground: false,
+          defaultLang: { block: "plaintext" },
         },
       ],
     ],

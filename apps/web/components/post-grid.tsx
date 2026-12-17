@@ -32,6 +32,7 @@ function Grid({ posts, tag }: Props & { tag?: Tag }) {
   const tags = TAGS.filter((it) => posts.some((post) => post.tag === it))
 
   function pick(item: string) {
+    if (item === (tag ?? ALL)) return
     const next = tags.find((it) => it === item)
     window.history.pushState(
       null,
@@ -54,6 +55,7 @@ function Grid({ posts, tag }: Props & { tag?: Tag }) {
             href: `/blog/${post.slug}`,
             tag: post.tag,
             date: formatDate(post.date, "month"),
+            tone: post.tone,
             media: media(post),
           }))}
       />
