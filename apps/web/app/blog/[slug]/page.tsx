@@ -86,8 +86,8 @@ export default async function Page({ params }: Props) {
         <div className="prose body">
           <Body />
         </div>
-        <div className="row">
-          {project?.href && (
+        {project?.href && (
+          <div className="row">
             <Button
               href={project.href}
               target="_blank"
@@ -96,11 +96,8 @@ export default async function Page({ params }: Props) {
             >
               {project.action}
             </Button>
-          )}
-          <Button href="/blog" variant="secondary">
-            More posts
-          </Button>
-        </div>
+          </div>
+        )}
       </article>
     </main>
   )
