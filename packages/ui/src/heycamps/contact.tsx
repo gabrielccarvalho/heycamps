@@ -6,11 +6,12 @@ import { css, grain, mix, smooth, type Rgb } from "@workspace/ui/lib/paint"
 import { cn } from "@workspace/ui/lib/utils"
 import { Button } from "@workspace/ui/heycamps/button"
 import { Stage, type Draw } from "@workspace/ui/heycamps/stage"
+import { TextLink } from "@workspace/ui/heycamps/text-link"
 
-type Hand = { down: boolean; word: string }
+type Hand = { down: boolean; busy: boolean; word: string }
 type Pt = [number, number]
 
-// A giant key on a floor of squares. hand.down is shared with the real button; every press sends a ring of light outward.
+// A giant key on a floor of squares. hand is shared with the real buttons, and busy keeps the key down while a message is sent; every press sends a ring of light outward.
 function greet(hand: Hand): Draw {
   let depth = 0
   let rings = [{ at: 4.2, k: 0.8 }]
@@ -26,11 +27,12 @@ function greet(hand: Hand): Draw {
     const K = 3.35
     const dt = Math.min(Math.max(t - seen, 0), 0.1)
     const self = t > next && t < next + 0.22
-    const down = hand.down || self
+    const pressed = hand.down || hand.busy
+    const down = pressed || self
     seen = t
-    if (down && !held) rings.push({ at: t, k: hand.down ? 1.25 : 0.85 })
+    if (down && !held) rings.push({ at: t, k: pressed ? 1.25 : 0.85 })
     if (!down && held) next = t + 5.5
-    if (hand.down) next = t + 5.5
+    if (pressed) next = t + 5.5
     held = down
     rings = rings.filter((q) => t - q.at < 4)
     depth += ((down ? 1 : 0) - depth) * Math.min(1, dt * (down ? 26 : 11))
@@ -230,37 +232,60 @@ function greet(hand: Hand): Draw {
   }
 }
 
-// The closing section: an invitation beside a giant key that does what the main button does.
+type Field = "email" | "message"
+type Panel = "message" | "call"
+
+const ASK: Record<Field, string> = {
+  email: "I need a working email to reply to.",
+  message: "Write a line or two about the project first.",
+}
+
+const SENT = "Message sent. I’ll reply by email."
+
+function calendar(booking: string) {
+  const url = new URL(booking)
+  url.searchParams.set("embed_type", "Inline")
+  url.searchParams.set("embed_domain", window.location.hostname)
+  url.searchParams.set("hide_event_type_details", "1")
+  return url.href
+}
+
+// The closing section: an invitation beside a giant key. Writing a message or booking a call takes the place of the words, and the key sends the message.
 function Contact({
   email,
-  href,
+  endpoint,
+  booking,
   label = "Get in touch",
   title = "Tell me what you are building",
-  action = "Email me",
   word = "hey",
   className,
   children,
   ...props
 }: Omit<React.ComponentProps<"section">, "title"> & {
-  /** Drives "Copy address", and the main button and the key when there is no `href`. */
+  /** Offered below the buttons, and again when a message fails to send. */
   email: string
-  /** Leads somewhere other than the email, such as a booking page. Opens in a new tab. */
-  href?: string
+  /** Receives a POST with `email` and `message`. */
+  endpoint: string
+  /** A Calendly event page. Adds "Book a call", which opens it inside the section. */
+  booking?: string
   label?: string
   title?: React.ReactNode
-  action?: string
   /** What the key says, three or four letters. */
   word?: string
 }) {
-  const hand = React.useRef<Hand>({ down: false, word })
+  const id = React.useId()
+  const hand = React.useRef<Hand>({ down: false, busy: false, word })
   const scene = React.useRef<Draw>(null)
-  const timer = React.useRef(0)
-  const [copied, setCopied] = React.useState(false)
-  const mail = `mailto:${email}`
-  const to = href ?? mail
-  const away = href
-    ? { target: "_blank", rel: "noopener noreferrer" }
-    : undefined
+  const form = React.useRef<HTMLFormElement>(null)
+  const call = React.useRef<HTMLDivElement>(null)
+  const buttons = React.useRef<HTMLDivElement>(null)
+  const last = React.useRef<Panel>(null)
+  const [open, setOpen] = React.useState<Panel | null>(null)
+  const [state, setState] = React.useState<
+    "idle" | "sending" | "sent" | "failed"
+  >("idle")
+  const [missing, setMissing] = React.useState<Field | null>(null)
+  const [ready, setReady] = React.useState(false)
 
   const draw = React.useCallback<Draw>((...args) => {
     scene.current ??= greet(hand.current)
@@ -280,66 +305,208 @@ function Contact({
     window.addEventListener("pointercancel", drop)
     window.addEventListener("blur", drop)
     return () => {
-      clearTimeout(timer.current)
       window.removeEventListener("pointerup", drop)
       window.removeEventListener("pointercancel", drop)
       window.removeEventListener("blur", drop)
     }
   }, [])
 
-  function copy() {
-    navigator.clipboard.writeText(email).then(
-      () => {
-        setCopied(true)
-        clearTimeout(timer.current)
-        timer.current = window.setTimeout(() => setCopied(false), 2400)
-      },
-      () => {
-        window.location.href = mail
-      }
-    )
+  React.useEffect(() => {
+    if (open === "message") form.current?.querySelector("input")?.focus()
+    else if (open === "call") call.current?.focus()
+    else if (last.current) {
+      const index = last.current === "message" ? 0 : 1
+      buttons.current?.querySelectorAll("button")[index]?.focus()
+    }
+    last.current = open
+  }, [open])
+
+  function show(next: Panel) {
+    hand.current.word = word
+    if (state === "sent") setState("idle")
+    setReady(false)
+    setOpen(next)
   }
 
+  async function send(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (hand.current.busy) return
+    const fields = e.currentTarget
+    const body = new FormData(fields)
+    const wrong = (["email", "message"] as const).find((name) => {
+      const field = fields.elements.namedItem(name) as HTMLInputElement
+      return !field.value.trim() || !field.validity.valid
+    })
+    setMissing(wrong ?? null)
+    if (wrong) {
+      setState("idle")
+      ;(fields.elements.namedItem(wrong) as HTMLElement).focus()
+      return
+    }
+    hand.current.busy = true
+    setState("sending")
+    const ok = await fetch(endpoint, { method: "POST", body }).then(
+      (res) => res.ok,
+      () => false
+    )
+    hand.current.busy = false
+    setState(ok ? "sent" : "failed")
+    setOpen(ok ? null : "message")
+    if (ok) {
+      hand.current.word = "sent"
+      fields.reset()
+    }
+  }
+
+  function edit() {
+    if (state === "sending") return
+    setMissing(null)
+    setState("idle")
+  }
+
+  const mail = <TextLink href={`mailto:${email}`}>{email}</TextLink>
+
   return (
-    <section className={cn("hc-contact", className)} {...props}>
+    <section
+      className={cn("hc-contact", className)}
+      data-open={open ?? undefined}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setOpen(null)
+      }}
+      {...props}
+    >
       <div className="hc-contact__scene" aria-hidden>
         <Stage draw={draw} />
-        <a
+        <button
           className="hc-contact__key"
-          href={to}
-          {...away}
+          type="button"
           tabIndex={-1}
-          draggable={false}
           onPointerDown={hold}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => {
+            if (open === "message") form.current?.requestSubmit()
+            else show("message")
+          }}
         />
       </div>
       <div className="hc-contact__body">
-        <p className="hc-contact__label label">{label}</p>
-        <h2 className="hc-contact__title display">{title}</h2>
-        {children && <p className="hc-contact__text lead">{children}</p>}
-        <div className="hc-contact__row">
-          <Button
-            href={to}
-            {...away}
-            arrow
-            onPointerDown={hold}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") hold()
-            }}
-            onKeyUp={() => {
-              hand.current.down = false
-            }}
+        <div hidden={open === "call"}>
+          <p className="hc-contact__label label">{label}</p>
+          <h2 className="hc-contact__title display">{title}</h2>
+          <div className="hc-contact__rest" hidden={open === "message"}>
+            {children && <p className="hc-contact__text lead">{children}</p>}
+            <div className="hc-contact__row" ref={buttons}>
+              <Button onPointerDown={hold} onClick={() => show("message")}>
+                Write a message
+              </Button>
+              {booking && (
+                <Button variant="secondary" onClick={() => show("call")}>
+                  Book a call
+                </Button>
+              )}
+            </div>
+            <p
+              className="hc-contact__note small"
+              data-state={state === "sent" ? "sent" : undefined}
+            >
+              {state === "sent" ? SENT : <>Or write to {mail}</>}
+            </p>
+          </div>
+          <form
+            className="hc-contact__form"
+            aria-label="Write a message"
+            ref={form}
+            hidden={open !== "message"}
+            noValidate
+            onSubmit={send}
+            onInput={edit}
           >
-            {action}
-          </Button>
-          {email && (
-            <Button variant="secondary" onClick={copy}>
-              {copied ? "Copied" : "Copy address"}
-            </Button>
-          )}
+            <label className="hc-field">
+              <span className="small">Your email</span>
+              <input
+                className="body"
+                type="email"
+                name="email"
+                autoComplete="email"
+                required
+                maxLength={254}
+                aria-invalid={missing === "email" || undefined}
+                aria-describedby={missing === "email" ? `${id}note` : undefined}
+              />
+            </label>
+            <label className="hc-field">
+              <span className="small">What you’re building</span>
+              <textarea
+                className="body"
+                name="message"
+                rows={4}
+                required
+                maxLength={5000}
+                aria-invalid={missing === "message" || undefined}
+                aria-describedby={
+                  missing === "message" ? `${id}note` : undefined
+                }
+              />
+            </label>
+            <div className="hc-contact__row">
+              <Button type="submit" onPointerDown={hold}>
+                {state === "sending" ? "Sending" : "Send message"}
+              </Button>
+              <Button variant="secondary" onClick={() => setOpen(null)}>
+                Back
+              </Button>
+            </div>
+            <p
+              id={`${id}note`}
+              className="hc-contact__note small"
+              role="status"
+              data-state="failed"
+            >
+              {missing
+                ? ASK[missing]
+                : state === "failed" && (
+                    <>That didn’t send. Write to me at {mail}</>
+                  )}
+            </p>
+          </form>
         </div>
+        {booking && open === "call" && (
+          <div
+            className="hc-contact__call"
+            ref={call}
+            role="group"
+            aria-label="Book a call"
+            tabIndex={-1}
+          >
+            <div className="hc-contact__calendar">
+              {!ready && (
+                <p className="small">
+                  Opening the calendar. If it doesn’t show up,{" "}
+                  <TextLink
+                    href={booking}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    book on Calendly
+                  </TextLink>
+                </p>
+              )}
+              <iframe
+                src={calendar(booking)}
+                title="Pick a time for a call"
+                data-ready={ready}
+                onLoad={() => setReady(true)}
+              />
+            </div>
+            <div className="hc-contact__row">
+              <Button variant="secondary" onClick={() => setOpen(null)}>
+                Back
+              </Button>
+            </div>
+          </div>
+        )}
         <span className="hc-services__sr" role="status">
-          {copied ? "Address copied" : ""}
+          {state === "sent" ? SENT : ""}
         </span>
       </div>
     </section>

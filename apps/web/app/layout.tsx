@@ -15,6 +15,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import {
   AIR,
   BOOKING,
+  CONTACT_PATH,
   EMAIL,
   FEED_PATH,
   SOCIAL,
@@ -97,8 +98,8 @@ export default function RootLayout({
             className="end"
             id="contact"
             email={EMAIL}
-            href={BOOKING || undefined}
-            action={BOOKING ? "Book a call" : "Email me"}
+            endpoint={CONTACT_PATH}
+            booking={BOOKING || undefined}
             title={
               <>
                 Tell me what you are <Lit tone="purple">building</Lit>
@@ -106,7 +107,7 @@ export default function RootLayout({
             }
           >
             {BOOKING
-              ? "I can start right away. Pick a time for a 30 minute call, and I’ll price your project after it."
+              ? "I can start right away. Send me a few lines, or pick a time for a 30 minute call, and I’ll come back with a price."
               : "I can start right away. Send me a few lines about the project, and I’ll reply with questions and a price."}
           </Contact>
           <footer className="w foot small">

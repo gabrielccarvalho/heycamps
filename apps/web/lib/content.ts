@@ -5,13 +5,26 @@ import type { TimelineEntry } from "@workspace/ui/heycamps/timeline"
 
 export const URL = "https://heycamps.dev"
 
-/** The Calendly page. While it is empty, the contact section opens an email instead. */
+/** The Calendly page. While it is empty, the contact section only offers the form. */
 export const BOOKING = "https://calendly.com/gabrielccarvalhopro/30min"
 
 /** Shown under the hero buttons. Empty it when there is no room for new work. */
 export const AVAILABLE = ""
 
 export const EMAIL = "gabrielccarvalhopro@gmail.com"
+
+/** Where the contact form posts. BotID guards the same path. */
+export const CONTACT_PATH = "/api/contact"
+
+/** The automatic reply to a message from the contact form. `heading` is also drawn in img/email/hello.gif. */
+export const RECEIVED = {
+  subject: "It’s great to hear from you",
+  heading: "It’s really great to hear from you",
+  text: "Your message reached me. I’ll read it and write back to you myself.",
+  call: "If you’d rather talk it through, pick a time for a 30 minute call.",
+  more: "Forgot something? Just reply to this email.",
+  note: "This reply was sent automatically. If you didn’t write to me, you can ignore it.",
+}
 
 export const FEED_PATH = "/rss.xml"
 

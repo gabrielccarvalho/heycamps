@@ -252,17 +252,53 @@
 .hc-link svg { display: inline; width: 0.9em; height: 0.9em; margin-left: 0.4em; vertical-align: -0.08em; }
 .hc-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 
-/* Contact: the words on the left, a giant key on the right. Pressing the key and pressing the button are the same thing. */
-.hc-contact { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: 44rem; color: var(--ink); }
+/* Field: a well, where a button is a key */
+.hc-field { display: grid; gap: var(--space-2); }
+.hc-field :is(input, textarea) { box-sizing: border-box; width: 100%; min-height: 44px; margin: 0; padding: 8px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-inset); box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.25); color: var(--ink); appearance: none; transition: border-color var(--time-quick) var(--ease-out); }
+[data-theme="light"] .hc-field :is(input, textarea) { box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.06); }
+.hc-field textarea { display: block; resize: vertical; }
+.hc-field :is(input, textarea):hover { border-color: var(--ink-muted); }
+.hc-field :is(input, textarea):focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.hc-field :is(input, textarea)[aria-invalid] { border-color: var(--orange-ink); }
+
+/* Contact: the words on the left, a giant key on the right. Pressing the key and pressing the main button are the same thing. */
+.hc-contact { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: 48rem; color: var(--ink); }
 .hc-contact__scene { position: absolute; inset: 0; z-index: -1; -webkit-mask: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
-.hc-contact__key { position: absolute; left: min(76%, 50% + 322px); top: 50%; width: 290px; height: 222px; transform: translate(-50%, -62%); clip-path: polygon(50% 0, 100% 34%, 100% 66%, 50% 100%, 0 66%, 0 34%); cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+.hc-contact__key { position: absolute; padding: 0; border: 0; background: none; left: min(76%, 50% + 322px); top: 50%; width: 290px; height: 222px; transform: translate(-50%, -62%); clip-path: polygon(50% 0, 100% 34%, 100% 66%, 50% 100%, 0 66%, 0 34%); cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
 .hc-contact__body { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: calc(var(--content) + var(--space-8) * 2); margin: 0 auto; padding: var(--space-16) var(--space-8); pointer-events: none; }
-.hc-contact__body a, .hc-contact__body button { pointer-events: auto; }
+.hc-contact__body :is(a, button), .hc-contact__form, .hc-contact__call { pointer-events: auto; }
 .hc-contact__label { display: none; }
 .hc-contact__title { margin: 0; max-width: 10em; text-wrap: balance; }
 .hc-contact__text.lead { font: 400 16px/26px var(--font-mono); letter-spacing: normal; }
 .hc-contact__text { margin: var(--space-6) 0 0; max-width: 24em; color: var(--ink-muted); text-wrap: pretty; }
 .hc-contact__row { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); }
+.hc-contact__note { margin: var(--space-4) 0 0; color: var(--ink-muted); }
+.hc-contact__note[data-state="sent"] { color: var(--green-ink); }
+.hc-contact__note[data-state="failed"] { color: var(--orange-ink); }
+.hc-contact__form { display: grid; gap: var(--space-4); max-width: 26rem; margin-top: var(--space-8); }
+.hc-contact__form[hidden] { display: none; }
+.hc-contact__form .hc-contact__row { margin-top: var(--space-2); }
+.hc-contact__form [type="submit"] { min-width: 8.5rem; }
+.hc-contact__form .hc-contact__note { margin: 0; }
+/* takes no room while empty, but stays on the page so errors are read out */
+.hc-contact__form .hc-contact__note:empty { margin-top: calc(-1 * var(--space-4)); }
+.hc-contact__call { max-width: 27rem; outline: none; }
+.hc-contact__call .hc-contact__row { margin-top: var(--space-4); }
+.hc-contact__calendar { position: relative; overflow: hidden; height: 608px; border-radius: var(--radius-lg); background: var(--surface); }
+.hc-contact__calendar p { position: absolute; inset: 0; margin: auto; width: 16rem; height: fit-content; color: var(--ink-muted); text-align: center; text-wrap: balance; }
+/* Calendly only takes colors on a paid plan, so its white page is turned to --surface and its blue to purple here */
+.hc-contact__calendar iframe { position: relative; display: block; width: 100%; height: 100%; border: 0; opacity: 0; filter: invert(0.934) hue-rotate(235deg); transition: opacity 0.4s var(--ease-out); }
+.hc-contact__calendar iframe[data-ready="true"] { opacity: 1; }
+[data-theme="light"] .hc-contact__calendar iframe { filter: hue-rotate(55deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .hc-contact__rest, .hc-contact__form, .hc-contact__call { animation: hc-contact-in 0.3s var(--ease-out); }
+}
+@keyframes hc-contact-in { from { opacity: 0; } }
+/* centers the words at rest, and holds the title still when the longer form takes their place */
+@media (min-width: 1001px) {
+  .hc-contact__body { align-self: start; padding-block: 13.5rem var(--space-8); }
+  .hc-contact[data-open="call"] .hc-contact__body { padding-block: var(--space-12); }
+}
 @media (max-width: 1000px) {
   .hc-contact { align-items: start; min-height: 0; }
   .hc-contact__body { padding-bottom: 350px; }

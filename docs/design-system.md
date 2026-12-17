@@ -264,7 +264,7 @@ Pages render only `<main id="main">`. The nav, contact section and footer come f
 | Width    | What changes                                                             |
 | :------- | :----------------------------------------------------------------------- |
 | ≤ 1099px | The hero screen stops swaying                                            |
-| ≤ 1000px | `Contact`: the key moves below the buttons                               |
+| ≤ 1000px | `Contact`: the key moves below the words                                 |
 | ≤ 760px  | Gutters, type, section gaps, stacked layouts, nav links move into a menu |
 | ≤ 440px  | Nav: the theme key moves into the menu                                   |
 | ≤ 350px  | Nav: the logo image hides and the name stays                             |
@@ -511,12 +511,38 @@ The current role first, then newest first. A move between companies of one group
 
 The closing section: an invitation on the left and a giant "hey" key on the right. It comes from the layout on every page.
 
-- The key and the main button do the same thing, and holding either one pushes the key down.
-- `email` drives "Copy address". The button and the key follow `href`, a booking page that opens in a new tab, and fall back to the email without one.
-- The booking page is `BOOKING` in `content.ts`. While it is empty the section offers the email.
+- At rest there are only words, two buttons and the key. The form and the calendar stay closed until someone asks for one.
+- "Write a message" puts a form in the place of the text and buttons, under the title. "Book a call" puts the calendar in the place of all the words. "Back" or Escape returns, and a half-written message is kept.
+- Nothing ever covers the key. It is what the section is about.
+- The key does what the main button does: it opens the form, then sends it. Holding either one pushes the key down.
+- The key stays down while the message is on its way. Then the form closes and the key reads "sent".
+- `endpoint` receives the message and answers 2xx when it was sent. It is `/api/contact`, which sends it to `EMAIL` through Resend after a BotID check.
+- The sender then gets an automatic reply, described under [Email](#email).
+- `booking` is a Calendly event page, `BOOKING` in `content.ts`. While it is empty the section offers only the form.
+- The line under the buttons offers `email`, then confirms a sent message. Errors appear in the form.
+- Ask for an email and a message, nothing more. Every extra field costs messages.
+- Calendly ignores colors on the free plan, so a CSS filter turns its white page into `--surface` and its blue into purple. Check both themes if Calendly changes its design.
 - `title` is an invitation and `children` is one short sentence that lowers the effort.
 - `word` is three or four letters.
 - Its ring of light is the loudest moment on the site, so nothing else should compete with it.
+
+### Email
+
+`Received` in `apps/web/emails` is the automatic reply to a message. Its words are `RECEIVED` in `content.ts`.
+
+- Dark only, with the hex values of the dark tokens, because mail clients can’t read ours. The order is the site’s: logo, title with one word in cells, mono text, one key, links.
+- The title is `hello.gif` in `public/img/email`, because mail clients don’t show SVG. Its first frame is the finished title, for clients that don’t animate. `hello.png` is that frame, for people who prefer less motion where the client supports it.
+- The words of the title are drawn in both files, so changing `heading` means drawing them again.
+- Use tables and inline styles, and PNG or GIF instead of WebP.
+- Don’t promise a reply time, and never quote the message back. Anyone can type someone else’s address into the form.
+
+### Field
+
+`.hc-field` in `heycamps.css`, a `label` around its name and an `input` or `textarea`. A button is a key that stands up, and a field is a well that sinks in: `--surface-inset`, a `--border` edge and a soft shadow inside the top.
+
+- The name sits above in `small`. Don’t use a placeholder in its place.
+- The text is `body`, because iOS zooms in on anything smaller than 16px.
+- `aria-invalid` turns the edge to `--orange-ink`. Say what is missing in words nearby, and move the focus to the field.
 
 ### shadcn/ui
 
@@ -557,7 +583,7 @@ When drawing a scene:
 - **Scenes are decorative.** They are `aria-hidden`, and the words beside them carry the meaning.
 - **Drawn words have real text.** Use `hc-services__sr` for visually hidden text.
 - **Headings.** One `h1` per page, an `h2` per section and an `h3` per item.
-- **State is announced.** `aria-pressed` on tiles and project names, `aria-current` in the nav, `aria-expanded` on the menu key, and `role="status"` when the address is copied.
+- **State is announced.** `aria-pressed` on tiles and project names, `aria-current` in the nav, `aria-expanded` on the menu key, and `role="status"` when a message is sent or fails.
 - **Color never carries meaning alone.**
 - **Skip link.** It points to `#main`, so every page needs `<main id="main">`.
 

@@ -45,7 +45,7 @@ Projects circle over a floor that lights up under them. Drag the ring, throw it,
 
 ### Say hey
 
-One big key. Press it and light runs out across the floor while your email app opens.
+One big key. Press it and light runs out across the floor as a short form opens. Press it again to send your message.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/key-dark.webp">
@@ -63,7 +63,9 @@ pnpm install
 pnpm dev
 ```
 
-Then open [localhost:3000](http://localhost:3000). There are no environment variables to set. Press <kbd>D</kbd> to switch between dark and light.
+Then open [localhost:3000](http://localhost:3000). Press <kbd>D</kbd> to switch between dark and light.
+
+Everything runs without environment variables except the contact form, which sends through [Resend](https://resend.com). Put `RESEND_API_KEY` in `apps/web/.env.local` to try it, and change `FROM` in [`route.tsx`](apps/web/app/api/contact/route.tsx) to a domain you verified there.
 
 | Command | What it does |
 | :-- | :-- |
@@ -82,7 +84,8 @@ Most of what you'd want to change is in [`apps/web/lib/content.ts`](apps/web/lib
 | Services and their scenes | `SERVICES` |
 | Projects in the ring | `PROJECTS` |
 | Where the background light sits in each section | `AIR` |
-| Email and social links | `EMAIL`, `SOCIAL` |
+| Email, calendar and social links | `EMAIL`, `BOOKING`, `SOCIAL` |
+| Automatic reply to a message | `RECEIVED`, [`apps/web/emails/received.tsx`](apps/web/emails/received.tsx) |
 | Company logos | [`apps/web/lib/logos.ts`](apps/web/lib/logos.ts) |
 | Headline and intro | [`apps/web/components/hero.tsx`](apps/web/components/hero.tsx) |
 | Colors, type and spacing | [`packages/ui/src/styles/tokens.css`](packages/ui/src/styles/tokens.css) |
