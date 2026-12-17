@@ -26,6 +26,9 @@ radial-gradient(max(34vw,15rem) 46% at 8% 54%,var(--lit-purple)),radial-gradient
 --lit-green:color-mix(in srgb,var(--glow-green) 22%,transparent),color-mix(in srgb,var(--glow-green) 17%,transparent) 20%,color-mix(in srgb,var(--glow-green) 5%,transparent) 55%,transparent}
 .intro+.part{margin-top:var(--space-64)}
 .intro h1{margin:0}.intro .lead{margin:var(--space-6) 0 0;color:var(--ink-muted);text-wrap:pretty}
+.intro .lead+.lead{margin-top:var(--space-4)}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-12) var(--space-16);margin:var(--space-16) 0 0}
+.ways dd{max-width:34em;margin:var(--space-3) 0 0;color:var(--ink-muted);text-wrap:pretty}
 .met{margin-top:var(--space-12)}
 main{overflow-x:clip}
 .end{margin-top:var(--space-12)}
@@ -103,6 +106,7 @@ main{overflow-x:clip}
 .hero .lead{margin-top:var(--space-12)}
 .intro::before{bottom:auto;height:34rem}
 .intro{grid-template-columns:minmax(0,1fr);row-gap:var(--space-16);padding-top:9rem}.intro .hc-portrait{width:min(76%,20rem);margin:0 auto}
+.ways{grid-template-columns:minmax(0,1fr);gap:var(--space-8);margin-top:var(--space-12)}
 .story{padding-top:9rem}.prose .hc-code{--pad:var(--space-4)}
 .display{font-size:44px;line-height:48px}.hero h1.display{font-size:38px;line-height:44px}
 .part,.intro+.part{margin-top:var(--space-24)}}

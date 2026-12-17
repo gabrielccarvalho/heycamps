@@ -194,19 +194,19 @@ Current words: "shipped" in yellow, "look" in orange, "easier" in green, "stores
 
 Base unit 4px.
 
-| Token        | Value | Use                                                  |
-| :----------- | :---- | :--------------------------------------------------- |
-| `--space-1`  | 4px   | Title to its line of text                            |
-| `--space-2`  | 8px   | Inside controls, icon to label                       |
-| `--space-3`  | 12px  | Related rows, tile gap on phones                     |
-| `--space-4`  | 16px  | Between buttons, page gutter on phones               |
-| `--space-6`  | 24px  | Tile gap and padding, title to lead                  |
-| `--space-8`  | 32px  | Page gutter, lead to buttons                         |
-| `--space-12` | 48px  | Title to its content, footer padding                 |
-| `--space-16` | 64px  | Timeline title to entries, entries on phones         |
-| `--space-24` | 96px  | Between sections on phones, between timeline entries |
-| `--space-40` | 160px | Between sections                                     |
-| `--space-64` | 256px | Above the section after `.intro`, clear of its glow  |
+| Token        | Value | Use                                                 |
+| :----------- | :---- | :-------------------------------------------------- |
+| `--space-1`  | 4px   | Title to its line of text                           |
+| `--space-2`  | 8px   | Inside controls, icon to label                      |
+| `--space-3`  | 12px  | Related rows, tile gap on phones                    |
+| `--space-4`  | 16px  | Between buttons, page gutter on phones              |
+| `--space-6`  | 24px  | Tile gap and padding, title to lead                 |
+| `--space-8`  | 32px  | Page gutter, lead to buttons                        |
+| `--space-12` | 48px  | Title to its content, footer padding                |
+| `--space-16` | 64px  | Between timeline entries                            |
+| `--space-24` | 96px  | Between sections on phones                          |
+| `--space-40` | 160px | Between sections                                    |
+| `--space-64` | 256px | Above the section after `.intro`, clear of its glow |
 
 | Token           | Value  | Use                                                                      |
 | :-------------- | :----- | :----------------------------------------------------------------------- |
@@ -249,7 +249,7 @@ Base unit 4px.
 ```text
 layout.tsx   Atmosphere → skip link → SiteNav → {page} → Contact → footer
 /            Hero (Backdrop + Process) → Companies → Services → Orbit → Cases
-/about       Intro (Portrait) → Timeline
+/about       Intro (Portrait) → Timeline → Working together
 /blog        Title → PostFilter → Posts
 /blog/tag/<tag>  The same page, with the posts of one tag
 /blog/<slug> Tag and date, title, lead, facts → cover → prose. One page per file in content/blog
@@ -492,18 +492,19 @@ Turns one square picture into squares that settle into place and crumble at the 
 
 ### Timeline
 
-A rail of squares from now into the past, lit as far as the reader has scrolled.
+A rail of squares down the middle, from now into the past, lit as far as the reader has scrolled. Roles alternate sides, the first on the right. On phones the rail moves to the left and every role sits beside it.
 
 | Field                      | Notes                                                                                    |
 | :------------------------- | :--------------------------------------------------------------------------------------- |
 | `company`, `role`, `place` | Company in `heading`, the role below it in full ink, then the place in muted `small`     |
 | `logo`                     | Square company logo, left of the name. See [images](#logo-icons-and-images)              |
-| `year`                     | When it began, in muted `heading` beside the rail. Hidden on phones                      |
-| `period`                   | Shown as written: "Nov 2024 – now". Always include the year, since phones show only this |
+| `period`                   | Shown as written: "Nov 2024 – now". Stands above the company                             |
+| `alongside`                | Optional. The role was held during the one before it, so it starts partway down that one |
 | `highlight`                | The one thing to remember about the role                                                 |
 | `notes`                    | Optional, one to three short lines: what was built, then what it changed                 |
+| `within`                   | Optional. A company of the same group the role moved to, on a panel inside the entry     |
 
-Newest first. Stops follow the light sequence, and everything from the fourth entry on is purple. Pass `title` as a node so it can hold a `Lit` word. The component renders the `h2` itself.
+The current role first, then newest first. A move between companies of one group stays one entry, with the second company in `within`, so it doesn’t read as a short job. Stops follow the light sequence, and everything from the fourth entry on is purple. Pass `title` as a node so it can hold a `Lit` word. The component renders the `h2` itself.
 
 ### Contact
 
@@ -564,7 +565,8 @@ When drawing a scene:
 - The name is lowercase: heycamps. Everything else is sentence case.
 - "I" speaks to "you": "I plan, design and build Shopify and Next.js stores, and the web apps and AI tools around them."
 - Say what was built and for whom. Skip "passionate", "cutting-edge" and resume phrasing like "Enhanced X through Y".
-- Job descriptions on About keep to what the LinkedIn profile claims, in plain words.
+- Job descriptions on About keep to what the resume and LinkedIn profile claim, in plain words. When a client can’t be named, describe the product and leave the restriction out.
+- About dates the career with “since 2019”, not a number of years.
 - Project posts never name a client, or give a detail that would identify one. State what was built, and give a number only when it can be backed up.
 - No emoji and no exclamation marks.
 - Use curly apostrophes (I’ve) and en dashes in ranges (Nov 2021 – Jul 2023).

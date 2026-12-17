@@ -34,63 +34,60 @@ export const CAREER: TimelineEntry[] = [
     company: "Fetchly Labs",
     logo: "/img/companies/fetchly.webp",
     role: "Software Engineer",
-    year: "2024",
     period: "Nov 2024 – now",
     place: "Austin, US (remote)",
-    highlight: "Fast Shopify and Next.js storefronts for e-commerce brands.",
+    highlight:
+      "I architect and build Shopify stores for consumer brands, from the product data to the page people buy on.",
     notes: [
-      "Build custom store features with Liquid and the Shopify APIs that turn more visits into sales.",
-      "Work with designers and PMs from the first design to launch.",
-      "Lead code reviews and mentor junior developers in React and Shopify.",
+      "Plan how a store fits together: its data, its theme, its speed and the services it connects to.",
+      "Build custom features with Liquid and Shopify’s APIs, inside each brand’s own design system.",
+      "Lead code reviews and mentor junior engineers in React and Shopify.",
     ],
   },
   {
     company: "Topflight",
     logo: "/img/companies/topflight.webp",
-    role: "Software Engineer",
-    year: "2026",
+    role: "Full-Stack Engineer",
     period: "Mar – Sep 2026",
-    place: "Remote",
-    highlight: "React products for clients I can’t name.",
-    notes: ["Built new features and kept the live products running."],
-  },
-  {
-    company: "Acordo Certo",
-    logo: "/img/companies/acordo-certo.webp",
-    role: "Software Engineer",
-    year: "2023",
-    period: "Jan – Jul 2023",
-    place: "São Paulo, Brazil (remote)",
-    highlight: "Debt renegotiation used by millions of people.",
+    alongside: true,
+    place: "Newport Beach, US (remote contract)",
+    highlight:
+      "I took web and mobile apps from the first scoping call to launch for the studio’s clients.",
     notes: [
-      "Moved here with my squad when Boa Vista bought the company.",
-      "Built the app’s secure areas in React Native, with biometric login and push notifications.",
+      "Built the iOS, Android and web apps of an AI health analytics product.",
+      "Owned the data layer of a codebase shared by several developers: sign-in, storage, access rules and scheduled syncs.",
+      "Met clients every day to demo the work, talk through trade-offs and plan the next step.",
     ],
   },
   {
     company: "Boa Vista",
     logo: "/img/companies/boa-vista.webp",
     role: "Software Engineer",
-    year: "2021",
-    period: "Nov 2021 – Jan 2023",
+    period: "Nov 2021 – Jul 2023",
     place: "São Paulo, Brazil (remote)",
-    highlight: "Credit tools used by millions of people.",
+    highlight:
+      "I built credit and debt tools for one of Brazil’s credit bureaus, used by millions of people.",
     notes: [
-      "Added Google Ads to the Consumidor Positivo platform, which raised its ad revenue.",
+      "Added Google Ads to Consumidor Positivo, its credit platform for consumers, which raised the platform’s ad revenue.",
       "Improved the linting and docs, so new developers settled in faster.",
     ],
+    within: {
+      company: "Acordo Certo",
+      logo: "/img/companies/acordo-certo.webp",
+      period: "Part of Boa Vista, Jan – Jul 2023",
+      text: "Boa Vista moved my squad to Acordo Certo, the debt renegotiation company it had bought. I carried on with the same kind of work there, building secure React Native screens with biometric login and push notifications.",
+    },
   },
   {
     company: "Cantoo",
     logo: "/img/companies/cantoo.webp",
     role: "Software Engineer",
-    year: "2020",
     period: "Jun 2020 – Oct 2021",
     place: "Lille, France (remote)",
     highlight:
-      "Inclusive education tools that reach thousands of schoolchildren.",
+      "I built inclusive education tools that reach thousands of schoolchildren.",
     notes: [
-      "Built one React Native Web app for app stores, browsers and, with Electron, the desktop.",
+      "Shipped one React Native Web app to the app stores, the browser and, with Electron, the desktop.",
       "Made plugins that help children learn and work together.",
       "Moved the website from React to Next.js and took it to Google’s first page.",
     ],
@@ -99,26 +96,39 @@ export const CAREER: TimelineEntry[] = [
     company: "UFRN",
     logo: "/img/companies/ufrn.webp",
     role: "Software Engineer Intern",
-    year: "2020",
     period: "Mar – Jun 2020",
-    place: "Natal, Brazil",
-    highlight: "The complete React website for a labor quality platform.",
-    notes: [
-      "Built its charts with Recharts, to make the data easy to analyze.",
-    ],
+    place: "Federal university in Natal, Brazil",
+    highlight:
+      "I built the whole React website for a labor quality platform, with charts that make its data easy to analyze.",
   },
   {
     company: "iFeira",
     logo: "/img/companies/ifeira.webp",
     role: "Software Engineer Intern",
-    year: "2019",
     period: "Aug – Nov 2019",
     place: "Natal, Brazil",
-    highlight: "Dashboards and mobile apps for a grocery delivery service.",
-    notes: [
-      "Built the React and React Native components, inspired by the leading delivery apps.",
-      "Made the dashboards the business used to manage its deliveries.",
-    ],
+    highlight:
+      "I started out at a grocery delivery startup, on its React Native app and the dashboards that ran its deliveries.",
+  },
+]
+
+/** What a client can expect, on the About page. */
+export const WORKING = [
+  {
+    title: "One person, start to finish",
+    text: "I scope the project, design how it fits together, write the code and launch it. The person on the call is the person building it.",
+  },
+  {
+    title: "Awake when you are",
+    text: "Natal is one or two hours ahead of New York, so we share the working day. I’ve worked remotely since 2020, with teams in the US, France and Brazil.",
+  },
+  {
+    title: "Decisions you can follow",
+    text: "You see the work as it’s built, on a call or in a short video. When there’s a trade-off, I explain it in plain words before you choose.",
+  },
+  {
+    title: "Code your team can keep",
+    text: "I work inside the design system and codebase you already have. I review other engineers’ code too, so I write mine to be read.",
   },
 ]
 
@@ -256,6 +266,12 @@ export const AIR: AtmosphereStop[] = [
     tones: ["orange", "purple"],
     first: [0.85, 0.5],
     second: [0.15, 0.75],
+  },
+  {
+    id: "working",
+    tones: ["purple", "green"],
+    first: [0.15, 0.45],
+    second: [0.9, 0.75],
   },
   {
     id: "blog",

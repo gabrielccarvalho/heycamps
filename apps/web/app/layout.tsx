@@ -55,7 +55,7 @@ const person = {
   alternateName: ["Gabe Carvalho", name],
   url: SITE,
   image: `${SITE}/img/about/me.webp`,
-  jobTitle: "Software Engineer",
+  jobTitle: "Software Engineer and Architect",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Natal",
