@@ -398,10 +398,11 @@ One row of logos in `--ink-muted`, drifting across the full window. Logos live i
 
 ### Services
 
-"I build …", with the last word in cells, above a bento of four scenes. Home page only.
+"Let’s build your …", with the last word in cells, above a bento of four scenes. Home page only.
 
 - Exactly four `items`. The slots are wide, small, small, wide.
-- Each `word` finishes the sentence truthfully, in 11 letters or fewer.
+- Each `word` is singular and finishes the sentence truthfully, in 11 letters or fewer.
+- Each `title` names something a client can hire for, such as "Shopify stores", not only a technology.
 - Built-in scenes: `layers` and `skyline` for wide tiles, `keys` and `silk` for small ones. You can also pass your own element.
 - Scenes play all the time. The tile being named gets a little more light. Choosing a tile jumps to its word and stops the rotation.
 - On phones each tile is a short row with words on the left and the scene on the right, so all four nearly fit on one screen.

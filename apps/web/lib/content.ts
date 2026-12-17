@@ -143,26 +143,26 @@ export const SOCIAL = [
 
 export const SERVICES: ServiceItem[] = [
   {
-    word: "storefronts",
-    title: "Shopify",
+    word: "storefront",
+    title: "Shopify stores",
     text: "Themes, custom apps and the data behind them, planned as one system.",
     scene: "layers",
   },
   {
-    word: "web apps",
-    title: "Next.js and React",
+    word: "web app",
+    title: "Web apps in Next.js",
     text: "Fast, typed and easy to change later.",
     scene: "keys",
   },
   {
-    word: "assistants",
+    word: "assistant",
     title: "AI integrations",
     text: "Connected to the tools you already use.",
     scene: "silk",
   },
   {
-    word: "systems",
-    title: "Architecture",
+    word: "platform",
+    title: "System architecture",
     text: "Structure that holds up as you add to it.",
     scene: "skyline",
   },

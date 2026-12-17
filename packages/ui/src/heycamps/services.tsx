@@ -446,7 +446,7 @@ export type ServiceItem = {
 function Services({
   items,
   title = "What I do",
-  lead = "I build",
+  lead = "Let’s build your",
   className,
   ...props
 }: Omit<React.ComponentProps<"section">, "title"> & {
