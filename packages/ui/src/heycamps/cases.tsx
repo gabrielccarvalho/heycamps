@@ -211,6 +211,31 @@ export type CaseItem = {
   tone: Tone
 }
 
+function Scene({
+  name,
+  tone,
+  className,
+  style,
+  ...props
+}: React.ComponentProps<"div"> & { name: CaseItem["scene"]; tone: Tone }) {
+  return (
+    <div
+      className={cn("hc-scene", className)}
+      style={
+        {
+          "--hc-tone": `var(--glow-${tone})`,
+          "--hc-tone-2": `var(--glow-${NEXT[tone]})`,
+          ...style,
+        } as React.CSSProperties
+      }
+      aria-hidden
+      {...props}
+    >
+      <Stage draw={SCENES[name]} />
+    </div>
+  )
+}
+
 // One row per story, words beside a patch of floor that tells it, changing sides on the way down.
 function Cases({
   items,
@@ -221,18 +246,8 @@ function Cases({
   return (
     <ul className={cn("hc-cases", className)} {...props}>
       {items.map((it) => (
-        <li
-          key={it.href}
-          style={
-            {
-              "--hc-tone": `var(--glow-${it.tone})`,
-              "--hc-tone-2": `var(--glow-${NEXT[it.tone]})`,
-            } as React.CSSProperties
-          }
-        >
-          <div className="hc-cases__scene" aria-hidden>
-            <Stage draw={SCENES[it.scene]} />
-          </div>
+        <li key={it.href}>
+          <Scene className="hc-cases__scene" name={it.scene} tone={it.tone} />
           <div className="hc-cases__say">
             <h3 className="title">{it.title}</h3>
             <p className="small">{it.client}</p>
@@ -252,4 +267,4 @@ function Cases({
   )
 }
 
-export { Cases }
+export { Cases, Scene }

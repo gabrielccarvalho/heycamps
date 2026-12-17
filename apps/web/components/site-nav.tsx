@@ -53,7 +53,10 @@ export function SiteNav() {
             href: s.id === "contact" ? "#contact" : `/#${s.id}`,
             current: pathname === "/" && here === s.id,
           }))}
-          pages={PAGES.map((p) => ({ ...p, current: pathname === p.href }))}
+          pages={PAGES.map((p) => ({
+            ...p,
+            current: `${pathname}/`.startsWith(`${p.href}/`),
+          }))}
         />
       </div>
     </div>

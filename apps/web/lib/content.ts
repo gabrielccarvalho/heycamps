@@ -21,7 +21,10 @@ export const SECTIONS = [
   { label: "Contact", id: "contact" },
 ]
 
-export const PAGES = [{ label: "About", href: "/about" }]
+export const PAGES = [
+  { label: "Blog", href: "/blog" },
+  { label: "About", href: "/about" },
+]
 
 export const CAREER: TimelineEntry[] = [
   {
@@ -374,6 +377,12 @@ export const AIR: AtmosphereStop[] = [
     tones: ["orange", "purple"],
     first: [0.85, 0.5],
     second: [0.15, 0.75],
+  },
+  {
+    id: "blog",
+    tones: ["green", "yellow"],
+    first: [0.9, 0.45],
+    second: [0.15, 0.85],
   },
   {
     id: "contact",
