@@ -43,6 +43,7 @@ Three rules explain most decisions:
 | `packages/ui/src/heycamps/`                   | The components                                                                  |
 | `packages/ui/src/lib/paint.ts`                | Color math, the light sequence (`TONES`, `NEXT`), easing and noise for canvases |
 | `packages/ui/src/lib/cells.ts`                | The pixel alphabet                                                              |
+| `packages/ui/src/lib/columns.ts`              | Square columns on a floor, for canvases seen from above one corner              |
 | `packages/ui/src/hooks/use-reduced-motion.ts` | Live reduced-motion preference                                                  |
 | `apps/web/app/site.css`                       | Page layout: columns, section gaps, hero, intro, footer                         |
 | `apps/web/app/layout.tsx`                     | Shared chrome: `Atmosphere`, skip link, nav, `Contact`, footer                  |
@@ -85,16 +86,16 @@ Dark is the default and light is an equal, so check every change in both. The th
 
 Lights appear in these places and nowhere else:
 
-| Place                                      | Component                                                        |
-| :----------------------------------------- | :--------------------------------------------------------------- |
-| Behind every page                          | `Atmosphere`                                                     |
-| Behind the first screen                    | `Backdrop` on home, `.intro::before` on About                    |
-| Inside scenes                              | `Services` tiles, `Process`, the floors of `Orbit` and `Contact` |
-| One word of a title, in cells              | `Services`, `Lit`                                                |
-| The active step of the hero headline       | `.hc-steps`, mixed 72% with `--ink`                              |
-| The rail and stops of a timeline           | `Timeline`                                                       |
-| The small square beside the chosen project | `Orbit` picker                                                   |
-| Under a button while it is held            | `Button`                                                         |
+| Place                                      | Component                                                                 |
+| :----------------------------------------- | :------------------------------------------------------------------------ |
+| Behind every page                          | `Atmosphere`                                                              |
+| Behind the first screen                    | `Backdrop` on home, `.intro::before` on About                             |
+| Inside scenes                              | `Services` tiles, `Process`, `Cases`, the floors of `Orbit` and `Contact` |
+| One word of a title, in cells              | `Services`, `Lit`                                                         |
+| The active step of the hero headline       | `.hc-steps`, mixed 72% with `--ink`                                       |
+| The rail and stops of a timeline           | `Timeline`                                                                |
+| The small square beside the chosen project | `Orbit` picker                                                            |
+| Under a button while it is held            | `Button`                                                                  |
 
 ### Words written in light
 
@@ -116,7 +117,7 @@ Pixel words and the active step of the hero headline use these. In dark they mat
 | `--orange-ink` | `#ffa264` | `#a8460a` | Failed, removed. Also shadcn's `destructive` |
 | `--purple-ink` | `#b794ff` | `#6a35d9` | Highlights, code                             |
 
-Use these for small status text, always with a word beside the color. No page uses them yet.
+Use these for small status text, always with a word beside the color. The hero’s availability line uses `--green-ink`, and its words are `AVAILABLE` in `content.ts`.
 
 ### Contrast
 
@@ -162,12 +163,12 @@ At 760px and below:
 | `display`                            | 44 / 48     |
 | `display` in the home hero           | 38 / 44     |
 | `display` in the `Services` sentence | 44 / 52     |
-| Tile names                           | 20 / 26     |
+| Tile names and case titles           | 20 / 26     |
 | Tile text and project captions       | 14 / 20     |
 
 Rules:
 
-- **Mono under a headline.** The paragraph below a hero, intro, section or contact title is Geist Mono at 16 / 26. Put `lead` on it, and `site.css` does the rest inside `.hero`, `.part`, `.intro` and `.hc-contact__text`.
+- **Mono under a headline.** The paragraph below a hero, intro, section or contact title is Geist Mono at 16 / 26. Put `lead` on it, and `site.css` does the rest inside `.hero`, `.part`, `.intro`, `.story` and `.hc-contact__text`.
 - **One big thing at a time.** Items listed under a `display` title are named in `heading`, not `title`. On phones `title` is too close to `display` (36 against 44) to read as a level below it.
 - **Headlines stay at 600.** For more emphasis, add space.
 - **No eyebrows.** A section starts with its title. `Companies` is the exception, because its label is all the text it has.
@@ -183,7 +184,7 @@ A word in a title can be written in cells. `Lit` does it for any title, and `Ser
 - A letter is seven cells tall plus two for descenders, at `0.107em` per cell. It scales with the title and matches Geist's height.
 - Never use it for buttons, body text, labels or loading states.
 
-Current words: "shipped" in yellow, "Gabe" in orange, "worked" in green, "building" in purple.
+Current words: "shipped" in yellow, "look" in orange, "easier" in green, "stores" in yellow, "notice" in orange, "Gabe" in orange, "worked" in green, "building" in purple.
 
 ## Space, size and shape
 
@@ -228,6 +229,7 @@ Base unit 4px.
 | `.intro`            | Picture and words side by side, stacked on phones                        |
 | `.hero`             | The first screen of home                                                 |
 | `.end`              | The shared contact section                                               |
+| `.story`            | One case study, with `.facts` and then `.tell` for its parts             |
 | `.foot`             | The footer                                                               |
 
 - Content stays inside `.w`. Scenes run past it to the full window with `width: 100vw; margin-left: calc(50% - 50vw)`. `body` and `main` clip the overflow.
@@ -239,8 +241,9 @@ Base unit 4px.
 
 ```text
 layout.tsx   Atmosphere → skip link → SiteNav → {page} → Contact → footer
-/            Hero (Backdrop + Process) → Companies → Services → Orbit
+/            Hero (Backdrop + Process) → Companies → Services → Orbit → Cases
 /about       Intro (Portrait) → Timeline
+/work/<slug> Story: title, lead, facts, then parts. One page per entry in CASES
 ```
 
 Pages render only `<main id="main">`. The nav, contact section and footer come from the layout, so never repeat them.
@@ -289,6 +292,7 @@ What moves, and how it behaves with reduced motion:
 | `Services` word   | Holds 1.7s, changes over 1.3s           | Still. Choosing a tile still changes it |
 | `Services` scenes | Loops of 2.4s to 8s, plus canvases      | Still, with the keys lit                |
 | `Orbit` ring      | Slow drift that lingers on each screen  | Turns only when asked                   |
+| `Cases` scenes    | Loops of 4s to 18s                      | Still                                   |
 | `Contact` key     | Presses itself about every 5.5s         | Rests                                   |
 | `Portrait`        | Settles in 1.8s, then its edges shimmer | Settled                                 |
 | `Lit`, `Timeline` | Follow the scroll                       | Fully lit                               |
@@ -408,6 +412,21 @@ Finished projects as large screens, circling over a floor that lights up under t
 - It can be dragged, thrown, or turned by choosing a screen or a name in the list below. A throw always lands on a screen.
 - Reaching a project's button with the keyboard brings it to the front.
 
+### Cases
+
+One row per case study: a patch of floor that tells the story, beside its title, client and one sentence. The sides swap on every row, and the whole row is the link.
+
+| Field    | Notes                                                                                                                                            |
+| :------- | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`  | The story, not the client. In `title`, or 20 / 26 on phones                                                                                      |
+| `client` | Who it was for, in muted `small`                                                                                                                 |
+| `scene`  | `made`: a sofa rebuilt in new sizes and colors. `twins`: a change to one theme shows on two shops. `ping`: a square on the graph sends a message |
+| `tone`   | Lights the scene, running to the next light                                                                                                      |
+
+On phones each case is a short row with words on the left and the scene on the right, so all three fit on one screen. The sentence is left out there, because the story opens with it.
+
+The scene acts out the title, so someone who skips the words still gets the point. A new case needs its own scene. Write it with `patch()`, which asks for the height and light of one square at a time.
+
 ### Lit
 
 A pixel word inside a title. It lights up from left to right as it scrolls into view.
@@ -444,7 +463,8 @@ Newest first. Stops follow the light sequence, and everything from the fourth en
 The closing section: an invitation on the left and a giant "hey" key on the right. It comes from the layout on every page.
 
 - The key and the main button do the same thing, and holding either one pushes the key down.
-- `email` drives the button, the key and "Copy address". Pass `href` to lead somewhere else, such as a booking page.
+- `email` drives "Copy address". The button and the key follow `href`, a booking page that opens in a new tab, and fall back to the email without one.
+- The booking page is `BOOKING` in `content.ts`. While it is empty the section offers the email.
 - `title` is an invitation and `children` is one short sentence that lowers the effort.
 - `word` is three or four letters.
 - Its ring of light is the loudest moment on the site, so nothing else should compete with it.
@@ -495,9 +515,10 @@ When drawing a scene:
 ## Voice and content
 
 - The name is lowercase: heycamps. Everything else is sentence case.
-- "I" speaks to "you": "I plan, design and build Shopify stores, web apps and AI tools."
+- "I" speaks to "you": "I plan, design and build Shopify and Next.js stores, and the web apps and AI tools around them."
 - Say what was built and for whom. Skip "passionate", "cutting-edge" and resume phrasing like "Enhanced X through Y".
 - Job descriptions on About keep to what the LinkedIn profile claims, in plain words.
+- Case studies never name a client, or give a detail that would identify one. State what was built, and give a number only when it can be backed up.
 - No emoji and no exclamation marks.
 - Use curly apostrophes (I’ve) and en dashes in ranges (Nov 2021 – Jul 2023).
 - Links that leave the site get `target="_blank"` and `rel="noopener noreferrer"`.
@@ -582,7 +603,7 @@ The nav uses plain links, so each page is a full load. If you move it to `next/l
 
 Found while writing this and not fixed.
 
-1. **Tokens nobody uses.** `--space-64`, `--radius-full`, `--shadow-box`, `--focus-ring` and the green, yellow and purple inks.
+1. **Tokens nobody uses.** `--space-64`, `--radius-full`, `--shadow-box`, `--focus-ring` and the yellow and purple inks.
 2. **Tailwind `@source` paths.** Two lines in `globals.css` point to `packages/apps` and `packages/components`, which don't exist. The app's own path is one level higher: `../../../../apps`.
 3. **Reduced motion is read once by the canvases.** `Stage`, `Atmosphere`, `Portrait`, `Orbit` and the `Services` word notice a change only after a reload. `Process` follows it live.
 4. **`hc-services__sr` is shared.** `Lit` and `Contact` use it too, so it deserves a general name.
@@ -604,7 +625,7 @@ The artifact describes the first version of the system. Where they differ, this 
 | `Nav`                  | One list of links. The action hides below 430px               | Sections and pages apart. The action always stays, and the theme key moves into the menu |
 | `Orbit`                | No list of projects, and nothing in place of a missing button | A list of names below the ring, and a `note` for offline projects                        |
 | Logo                   | "No logo file yet", plus a drawn `Mark` component             | An image, `logo.webp`. No `Mark`                                                         |
-| Pages                  | Home only                                                     | Home and About, with shared chrome in the layout                                         |
+| Pages                  | Home only                                                     | Home, About and case studies, with shared chrome in the layout                           |
 | Light theme words      | The lights                                                    | Deeper `--cell-*` colors                                                                 |
 | New components         |                                                               | `Lit`, `Portrait`, `Timeline`                                                            |
 | Not in the code        | `Box`, `Shipped`, `Showcase`, `Wordmark`, `Mark`              | Not brought over. Their unused styles are gone too                                       |

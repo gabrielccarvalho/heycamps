@@ -1,7 +1,17 @@
 import type { AtmosphereStop } from "@workspace/ui/heycamps/atmosphere"
+import type { CaseItem } from "@workspace/ui/heycamps/cases"
 import type { OrbitItem } from "@workspace/ui/heycamps/orbit"
 import type { ServiceItem } from "@workspace/ui/heycamps/services"
 import type { TimelineEntry } from "@workspace/ui/heycamps/timeline"
+import type { Tone } from "@workspace/ui/lib/paint"
+
+export const URL = "https://heycamps.dev"
+
+/** The Calendly page. While it is empty, the contact section opens an email instead. */
+export const BOOKING = "https://calendly.com/gabrielccarvalhopro/30min"
+
+/** Shown under the hero buttons. Empty it when there is no room for new work. */
+export const AVAILABLE = "Available now for new projects"
 
 export const EMAIL = "gabrielccarvalhopro@gmail.com"
 
@@ -29,16 +39,37 @@ export const CAREER: TimelineEntry[] = [
     ],
   },
   {
+    company: "Topflight",
+    logo: "/img/companies/topflight.webp",
+    role: "Software Engineer",
+    year: "2026",
+    period: "Mar – Sep 2026",
+    place: "Remote",
+    highlight: "React products for clients I can’t name.",
+    notes: ["Built new features and kept the live products running."],
+  },
+  {
+    company: "Acordo Certo",
+    logo: "/img/companies/acordo-certo.webp",
+    role: "Software Engineer",
+    year: "2023",
+    period: "Jan – Jul 2023",
+    place: "São Paulo, Brazil (remote)",
+    highlight: "Debt renegotiation used by millions of people.",
+    notes: [
+      "Moved here with my squad when Boa Vista bought the company.",
+      "Built the app’s secure areas in React Native, with biometric login and push notifications.",
+    ],
+  },
+  {
     company: "Boa Vista",
     logo: "/img/companies/boa-vista.webp",
     role: "Software Engineer",
     year: "2021",
-    period: "Nov 2021 – Jul 2023",
+    period: "Nov 2021 – Jan 2023",
     place: "São Paulo, Brazil (remote)",
-    highlight:
-      "Debt renegotiation and credit tools used by millions of people.",
+    highlight: "Credit tools used by millions of people.",
     notes: [
-      "Built the app’s secure areas in React Native, with biometric login and push notifications.",
       "Added Google Ads to the Consumidor Positivo platform, which raised its ad revenue.",
       "Improved the linting and docs, so new developers settled in faster.",
     ],
@@ -149,6 +180,133 @@ export const PROJECTS: OrbitItem[] = [
   },
 ]
 
+export type Case = {
+  slug: string
+  /** The last word of the title is written in cells: a to z only. */
+  title: [string, string]
+  tone: Tone
+  scene: CaseItem["scene"]
+  client: string
+  text: string
+  facts: [string, string][]
+  parts: { title: string; text: string[] }[]
+  href?: string
+  action?: string
+}
+
+// Client work stays unnamed. Keep out anything that would identify the brand.
+export const CASES: Case[] = [
+  {
+    slug: "made-to-order",
+    title: ["Making custom orders", "easier"],
+    tone: "green",
+    scene: "made",
+    client: "A made-to-order retail brand",
+    text: "Product pages, accessibility and gift cards for a US brand that sells online and in its own stores.",
+    facts: [
+      ["When", "Jul 2025 – now"],
+      ["My part", "Engineer on the storefront team"],
+      ["Built with", "Shopify, Liquid, Vue, Ruby on Rails"],
+    ],
+    parts: [
+      {
+        title: "The problem",
+        text: [
+          "Nothing this brand makes to order is ready on a shelf. Customers choose, size and preview each piece before they can buy it, so there are many steps where an order can stall.",
+        ],
+      },
+      {
+        title: "What I built",
+        text: [
+          "Delivery dates and in-store pickup on the product page, so people know when they will get an order before they start it.",
+          "A gift card lookup anyone can use without signing in. It still shows an amount when there is no live balance.",
+          "A product gallery and a button that stays in reach on phones, so the next step is always in view.",
+        ],
+      },
+      {
+        title: "Making it work for everyone",
+        text: [
+          "I fixed parts of the order flow for people who use a keyboard, a screen reader or 400% zoom: focus, dialogs, labels, contrast and controls that were cut off.",
+          "Then I added automatic accessibility scans to the release process. The team gets an alert when a scan of the live store fails.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "two-storefronts",
+    title: ["One theme, two", "stores"],
+    tone: "yellow",
+    scene: "twins",
+    client: "A pet care brand",
+    text: "A second Shopify storefront with its own wording and links, run from the theme the team already had.",
+    facts: [
+      ["When", "Jan – May 2025"],
+      ["My part", "Storefront engineer"],
+      ["Built with", "Shopify, Liquid, JavaScript"],
+    ],
+    parts: [
+      {
+        title: "The problem",
+        text: [
+          "The brand needed a second store on its own domain, with different wording. A copy of the theme would have meant making every later change twice.",
+        ],
+      },
+      {
+        title: "What I built",
+        text: [
+          "One theme that knows which domain it is on. Menus, links and page sections change to match, and the team can edit the settings in Shopify.",
+          "A rule that asks Google to leave the second domain out, so the two stores don’t compete in search.",
+          "Fixes for what breaks when two domains share a store, such as a cart that would not let people remove items.",
+        ],
+      },
+      {
+        title: "What it changed",
+        text: [
+          "There is one theme to look after, so a fix made for one store is there for the other.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "octobot",
+    title: ["GitHub alerts you", "notice"],
+    tone: "orange",
+    scene: "ping",
+    client: "OctoBot",
+    text: "My open source Discord bot that sends you a message when something on GitHub needs you.",
+    facts: [
+      ["When", "Jul 2026 – now"],
+      ["My part", "Everything, from idea to launch"],
+      ["Built with", "TypeScript, Node, discord.js, Next.js"],
+    ],
+    parts: [
+      {
+        title: "The problem",
+        text: [
+          "Review requests and failed checks are easy to miss, and you find out when someone asks why you haven’t answered.",
+        ],
+      },
+      {
+        title: "What I built",
+        text: [
+          "A bot you connect once. It covers every repository your account can open, and you choose which alerts reach your direct messages.",
+          "It checks GitHub about once a minute, and is built to ride out GitHub’s own outages without losing alerts.",
+          "A daily summary of your pull requests, and the website that explains it all.",
+        ],
+      },
+      {
+        title: "Earning trust",
+        text: [
+          "A bot that can read private repositories has to be careful. OctoBot never changes anything on GitHub, encrypts every access token and erases your data when you disconnect.",
+          "The code is public, so anyone can check.",
+        ],
+      },
+    ],
+    href: "https://octobot.dev",
+    action: "Visit OctoBot",
+  },
+]
+
 // where the light is, and its two colors, as each section reaches the middle of the screen
 export const AIR: AtmosphereStop[] = [
   {
@@ -176,6 +334,26 @@ export const AIR: AtmosphereStop[] = [
     tones: ["purple", "orange"],
     first: [0.2, 0.55],
     second: [0.85, 0.75],
+  },
+  {
+    id: "cases",
+    tones: ["orange", "yellow"],
+    first: [0.85, 0.5],
+    second: [0.2, 0.8],
+  },
+  {
+    id: "story",
+    at: 0.15,
+    tones: ["green", "yellow"],
+    first: [0.9, 0.45],
+    second: [0.15, 0.85],
+  },
+  {
+    id: "story",
+    at: 0.8,
+    tones: ["yellow", "orange"],
+    first: [0.85, 0.5],
+    second: [0.2, 0.8],
   },
   {
     id: "intro",

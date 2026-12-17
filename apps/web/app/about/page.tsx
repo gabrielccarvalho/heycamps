@@ -20,6 +20,7 @@ export async function generateMetadata(
   return {
     title: "About",
     description,
+    alternates: { canonical: "/about" },
     openGraph: { ...openGraph, title, description },
     twitter: { ...twitter, title, description },
   }

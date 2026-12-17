@@ -12,7 +12,7 @@ import "@workspace/ui/globals.css"
 import "./site.css"
 import { SiteNav } from "@/components/site-nav"
 import { ThemeProvider } from "@/components/theme-provider"
-import { AIR, EMAIL, SOCIAL } from "@/lib/content"
+import { AIR, BOOKING, EMAIL, SOCIAL, URL as SITE } from "@/lib/content"
 import { cn } from "@workspace/ui/lib/utils"
 
 const fontSans = localFont({
@@ -27,16 +27,34 @@ const fontMono = localFont({
   variable: "--font-geist-mono",
 })
 
-const title = "heycamps"
+const name = "heycamps"
+const title = "Gabe Carvalho, Shopify and Next.js engineer"
 const description =
   "Gabe Carvalho, software engineer and architect. From sketch to code to live product: Shopify, Next.js, React, AI integrations and architecture."
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://heycamps.dev"),
-  title: { default: title, template: `%s · ${title}` },
+  metadataBase: new URL(SITE),
+  title: { default: title, template: `%s · ${name}` },
   description,
-  openGraph: { title, description, siteName: title, type: "website" },
+  openGraph: { title, description, siteName: name, type: "website" },
   twitter: { card: "summary_large_image", title, description },
+}
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Gabriel Carvalho",
+  alternateName: ["Gabe Carvalho", name],
+  url: SITE,
+  image: `${SITE}/img/about/me.webp`,
+  jobTitle: "Software Engineer",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Natal",
+    addressCountry: "BR",
+  },
+  knowsAbout: ["Shopify", "Next.js", "React", "AI integrations"],
+  sameAs: SOCIAL.map((s) => s.href),
 }
 
 export default function RootLayout({
@@ -51,6 +69,10 @@ export default function RootLayout({
       className={cn(fontSans.variable, fontMono.variable)}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+        />
         <ThemeProvider
           attribute="data-theme"
           defaultTheme="dark"
@@ -67,13 +89,17 @@ export default function RootLayout({
             className="end"
             id="contact"
             email={EMAIL}
+            href={BOOKING || undefined}
+            action={BOOKING ? "Book a call" : "Email me"}
             title={
               <>
                 Tell me what you are <Lit tone="purple">building</Lit>
               </>
             }
           >
-            A few lines are enough to start.
+            {BOOKING
+              ? "I can start right away. Pick a time for a 30 minute call, and I’ll price your project after it."
+              : "I can start right away. Send me a few lines about the project, and I’ll reply with questions and a price."}
           </Contact>
           <footer className="w foot small">
             <span>© 2026 Gabriel Carvalho</span>

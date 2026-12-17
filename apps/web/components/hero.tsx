@@ -6,6 +6,8 @@ import { Backdrop } from "@workspace/ui/heycamps/backdrop"
 import { Button } from "@workspace/ui/heycamps/button"
 import { Process } from "@workspace/ui/heycamps/process"
 
+import { AVAILABLE } from "@/lib/content"
+
 const LINES = [
   ["From ", "sketch"],
   ["to ", "code"],
@@ -28,9 +30,9 @@ export function Hero() {
             ))}
           </h1>
           <p className="lead">
-            I plan, design and build Shopify stores, web apps and AI tools. You
-            work with one senior engineer and architect from the first call to
-            launch.
+            I plan, design and build Shopify and Next.js stores, and the web
+            apps and AI tools around them. You work with one senior engineer and
+            architect from the first call to launch.
           </p>
           <div className="row">
             <Button href="#contact" arrow>
@@ -40,6 +42,7 @@ export function Hero() {
               See my work
             </Button>
           </div>
+          {AVAILABLE && <p className="free small">{AVAILABLE}</p>}
         </div>
         <Process onStep={setStep} />
       </div>

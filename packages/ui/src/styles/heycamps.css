@@ -249,7 +249,7 @@
 .hc-link { color: var(--ink); text-decoration: none; border-radius: 2px; }
 .hc-link span { text-decoration: underline; text-decoration-color: var(--border); text-decoration-thickness: 1px; text-underline-offset: 0.28em; transition: text-decoration-color var(--time-quick) var(--ease-out); }
 .hc-link:hover span { text-decoration-color: var(--ink); }
-.hc-link svg { width: 0.9em; height: 0.9em; margin-left: 0.4em; vertical-align: -0.08em; }
+.hc-link svg { display: inline; width: 0.9em; height: 0.9em; margin-left: 0.4em; vertical-align: -0.08em; }
 .hc-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 
 /* Contact: the words on the left, a giant key on the right. Pressing the key and pressing the button are the same thing. */
@@ -442,4 +442,30 @@
   .hc-steps > span, .hc-steps b { transition: none; }
   .hc-tile::before { transition: none; }
   .hc-keys i[data-hit="true"] { background: linear-gradient(160deg, var(--glow-yellow), var(--glow-orange)); color: #111413; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 8px 0 color-mix(in srgb, var(--glow-orange) 70%, #000), 0 10px 40px 2px color-mix(in srgb, var(--glow-orange) 50%, transparent); }
+}
+
+/* Cases: words beside a patch of lit floor, changing sides row by row */
+.hc-cases { display: grid; gap: var(--space-16); margin: var(--space-16) 0 0; padding: 0; list-style: none; }
+.hc-cases > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: var(--space-16); }
+.hc-cases > li:nth-child(even) .hc-cases__scene { order: 1; }
+.hc-cases__scene { height: 21rem; }
+.hc-cases :is(h3, p) { margin: 0; text-wrap: pretty; }
+.hc-cases h3 { text-wrap: balance; }
+.hc-cases p { max-width: 26em; color: var(--ink-muted); }
+.hc-cases .small { margin-top: var(--space-2); }
+.hc-cases .body { margin-top: var(--space-4); }
+.hc-cases .hc-link { display: inline-block; }
+/* the whole row opens the story */
+.hc-cases .hc-link::after { content: ""; position: absolute; inset: 0; }
+.hc-cases > li:hover .hc-link span { text-decoration-color: var(--ink); }
+@media (max-width: 760px) {
+  /* short rows, so all three fit on one screen; the story opens with the sentence left out here */
+  .hc-cases { gap: var(--space-8); margin-top: var(--space-8); }
+  .hc-cases > li { grid-template-columns: minmax(0, 1fr) 42%; column-gap: var(--space-2); }
+  .hc-cases > li .hc-cases__scene { order: 1; height: 8.5rem; margin: 0 calc(-1 * var(--space-4)) 0 calc(-1 * var(--space-6)); }
+  .hc-cases__say { z-index: 1; }
+  .hc-cases .title { font-size: 20px; line-height: 26px; letter-spacing: -0.02em; }
+  .hc-cases .small { margin-top: var(--space-1); }
+  .hc-cases p.body { display: none; }
+  .hc-cases .hc-link { margin-top: var(--space-2); font-size: 14px; line-height: 20px; }
 }

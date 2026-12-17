@@ -230,7 +230,7 @@ function greet(hand: Hand): Draw {
   }
 }
 
-// The closing section: an invitation beside a giant key that opens the email.
+// The closing section: an invitation beside a giant key that does what the main button does.
 function Contact({
   email,
   href,
@@ -242,9 +242,9 @@ function Contact({
   children,
   ...props
 }: Omit<React.ComponentProps<"section">, "title"> & {
-  /** Drives the main button, the key and "Copy address". */
+  /** Drives "Copy address", and the main button and the key when there is no `href`. */
   email: string
-  /** Leads somewhere other than the email, such as a booking page. */
+  /** Leads somewhere other than the email, such as a booking page. Opens in a new tab. */
   href?: string
   label?: string
   title?: React.ReactNode
@@ -256,7 +256,11 @@ function Contact({
   const scene = React.useRef<Draw>(null)
   const timer = React.useRef(0)
   const [copied, setCopied] = React.useState(false)
-  const to = href ?? `mailto:${email}`
+  const mail = `mailto:${email}`
+  const to = href ?? mail
+  const away = href
+    ? { target: "_blank", rel: "noopener noreferrer" }
+    : undefined
 
   const draw = React.useCallback<Draw>((...args) => {
     scene.current ??= greet(hand.current)
@@ -291,7 +295,7 @@ function Contact({
         timer.current = window.setTimeout(() => setCopied(false), 2400)
       },
       () => {
-        window.location.href = to
+        window.location.href = mail
       }
     )
   }
@@ -303,6 +307,7 @@ function Contact({
         <a
           className="hc-contact__key"
           href={to}
+          {...away}
           tabIndex={-1}
           draggable={false}
           onPointerDown={hold}
@@ -315,6 +320,7 @@ function Contact({
         <div className="hc-contact__row">
           <Button
             href={to}
+            {...away}
             arrow
             onPointerDown={hold}
             onKeyDown={(e) => {

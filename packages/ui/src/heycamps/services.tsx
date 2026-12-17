@@ -17,6 +17,7 @@ import {
   type Rgb,
   type Tone,
 } from "@workspace/ui/lib/paint"
+import { columns } from "@workspace/ui/lib/columns"
 import { cn } from "@workspace/ui/lib/utils"
 import { Stage, type Draw } from "@workspace/ui/heycamps/stage"
 
@@ -299,26 +300,9 @@ const skyline: Draw = (ctx, w, ht, t, c) => {
   const s = Math.max(0.4, Math.min(0.95, w / 620, ht / 370))
   const a = 17 * s
   const b = 8.6 * s
-  const gap = 0.14
   const ox = w * 0.5 - ((nx - ny) * a) / 2 - 4 * s
   const oy = ht * 0.46 - ((nx + ny) * b) / 2 + 30 * s
-  type Pt = [number, number]
-  function p(x: number, y: number, z: number): Pt {
-    return [ox + (x - y) * a, oy + (x + y) * b - z]
-  }
-  function face(q: Pt[], fill: string | CanvasGradient) {
-    ctx.beginPath()
-    q.forEach((v, i) => {
-      if (i) ctx.lineTo(v[0], v[1])
-      else ctx.moveTo(v[0], v[1])
-    })
-    ctx.closePath()
-    ctx.fillStyle = fill
-    ctx.fill()
-  }
-  const top = c.dark ? mix(c.line, c.ink, 0.07) : mix(c.surface, c.line, 0.75)
-  const side = c.dark ? mix(c.surface, c.line, 0.75) : mix(c.line, c.ink, 0.05)
-  const dark = c.dark ? mix(c.surface, c.line, 0.35) : mix(c.line, c.ink, 0.14)
+  const column = columns(ctx, c, { ox, oy, a, b })
   for (let y = 0; y < ny; y++) {
     for (let x = 0; x < nx; x++) {
       const r = grain(x + 3, y + 7)
@@ -333,8 +317,6 @@ const skyline: Draw = (ctx, w, ht, t, c) => {
         c["glow-orange"],
         smooth((x + (ny - y) * 0.5 - 5) / 15)
       )
-      const x1 = x + 1 - gap
-      const y1 = y + 1 - gap
       ctx.globalAlpha = Math.min(
         1,
         0.25 +
@@ -343,25 +325,7 @@ const skyline: Draw = (ctx, w, ht, t, c) => {
               Math.max(Math.abs(dx), Math.abs((y - ny / 2) / (ny / 2)) * 0.9)) *
             2
       )
-      const A = p(x, y1, z)
-      const B = p(x1, y1, z)
-      const C = p(x1, y, z)
-      const D = p(x, y, z)
-      const A0 = p(x, y1, 0)
-      const B0 = p(x1, y1, 0)
-      const C0 = p(x1, y, 0)
-      const l = ctx.createLinearGradient(0, B[1], 0, B0[1])
-      const m = ctx.createLinearGradient(0, B[1], 0, B0[1])
-      l.addColorStop(0, css(mix(side, tone, lit * 0.72)))
-      l.addColorStop(1, css(mix(side, tone, lit * 0.08)))
-      m.addColorStop(0, css(mix(dark, tone, lit * 0.46)))
-      m.addColorStop(1, css(mix(dark, tone, lit * 0.04)))
-      face([A, B, B0, A0], l)
-      face([B, C, C0, B0], m)
-      face(
-        [A, B, C, D],
-        css(mix(top, c.dark ? mix(tone, [255, 255, 255], 0.18) : tone, lit))
-      )
+      column(x, y, z, lit, tone)
     }
   }
   ctx.globalAlpha = 1
