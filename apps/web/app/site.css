@@ -42,6 +42,37 @@ main{overflow-x:clip}
 .facts dt{color:var(--ink-muted)}.facts dd{margin:var(--space-1) 0 0}
 .tell{display:grid;gap:var(--space-16);margin-top:var(--space-24)}
 .tell section>div{display:grid;gap:var(--space-4)}
+/* a post: one column, whatever the writing brings */
+.when{margin:0 0 var(--space-4);color:var(--ink-muted)}
+.cover{display:block;width:100%;height:auto;margin-top:var(--space-12);border-radius:var(--radius-lg)}
+.prose{max-width:42rem;margin-top:var(--space-24);color:var(--ink-muted);overflow-wrap:break-word}
+.cover+.prose{margin-top:var(--space-12)}
+.prose>*{margin:var(--space-6) 0 0;text-wrap:pretty}
+.prose>:first-child{margin-top:0}
+.prose :is(h2,h3,strong,th){color:var(--ink);font-weight:600}
+.prose h2{margin-top:var(--space-16);font-size:24px;line-height:30px;letter-spacing:-0.02em}
+.prose h3{margin-top:var(--space-12);font-size:18px;line-height:26px;letter-spacing:-0.01em}
+.prose :is(h2,h3)+*{margin-top:var(--space-3)}
+.prose :is(ul,ol){padding-left:1.4em}
+.prose ul{list-style:square}.prose ol{list-style:decimal}
+.prose li{margin-top:var(--space-2)}.prose li::marker{color:var(--border)}
+.prose li>:is(ul,ol,p){margin:var(--space-2) 0 0}
+.prose blockquote{margin-left:0;margin-right:0;padding-left:var(--space-6);border-left:2px solid var(--border);color:var(--ink)}
+.prose blockquote p{margin:0}.prose blockquote p+p{margin-top:var(--space-4)}
+.prose hr{width:100%;height:1px;margin:var(--space-12) 0;border:0;background:var(--line)}
+.prose img{display:block;width:100%;height:auto;border-radius:var(--radius-lg)}
+.prose code{font-family:var(--font-mono);font-size:.875em}
+.prose :not(pre)>code{padding:2px 6px;border-radius:var(--radius-sm);background:var(--surface-inset);color:var(--ink)}
+.prose figure[data-rehype-pretty-code-figure]{margin-left:0;margin-right:0}
+.prose figcaption{margin-bottom:var(--space-2);font-size:14px;line-height:20px}
+.prose pre{margin:0;padding:var(--space-6);border-radius:var(--radius-lg);background:var(--surface);color:var(--ink);font-size:16px;line-height:22px;overflow-x:auto}
+.prose pre code{display:grid;min-width:max-content}
+.prose pre span{color:var(--shiki-dark)}
+[data-theme="light"] .prose pre span{color:var(--shiki-light)}
+.prose .wide{overflow-x:auto}
+.prose :is(pre,.wide):focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.prose table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.prose :is(th,td){padding:var(--space-3) var(--space-6) var(--space-3) 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-4) var(--space-8);padding-top:var(--space-12);padding-bottom:var(--space-12);color:var(--ink-muted)}
 .foot div{display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-6)}
 /* 44px to press, whatever the word */
@@ -62,7 +93,7 @@ main{overflow-x:clip}
 .intro::before{bottom:auto;height:34rem}
 .intro{grid-template-columns:minmax(0,1fr);row-gap:var(--space-16);padding-top:9rem}.intro .hc-portrait{width:min(76%,20rem);margin:0 auto}
 .tell>section{grid-template-columns:minmax(0,1fr);row-gap:var(--space-3)}
-.story{padding-top:9rem}.tell{margin-top:var(--space-16)}
+.story{padding-top:9rem}.prose{margin-top:var(--space-16)}.prose pre{padding:var(--space-4)}.tell{margin-top:var(--space-16)}
 .display{font-size:44px;line-height:48px}.hero h1.display{font-size:38px;line-height:44px}
 .part,.intro+.part{margin-top:var(--space-24)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
