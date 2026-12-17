@@ -17,13 +17,18 @@ export type PostItem = {
 
 function PostTag({
   tag,
+  href,
   className,
   children,
   ...props
-}: React.ComponentProps<"p"> & { tag: string }) {
+}: React.ComponentProps<"p"> & {
+  tag: string
+  /** Where the other posts with this tag are. */
+  href?: string
+}) {
   return (
     <p className={cn("hc-tag small", className)} {...props}>
-      <span>{tag}</span>
+      {href ? <a href={href}>{tag}</a> : <span>{tag}</span>}
       {children}
     </p>
   )
@@ -54,33 +59,27 @@ function Posts({
 
 function PostFilter({
   items,
-  current,
-  onPick,
   className,
   ...props
-}: React.ComponentProps<"div"> & {
-  items: string[]
-  current: string
-  onPick?: (item: string) => void
+}: React.ComponentProps<"nav"> & {
+  items: { label: string; href: string; current: boolean }[]
 }) {
   return (
-    <div
+    <nav
       className={cn("hc-filter body", className)}
-      role="group"
-      aria-label="Filter posts"
+      aria-label="Posts by tag"
       {...props}
     >
       {items.map((it) => (
-        <button
-          key={it}
-          type="button"
-          aria-pressed={it === current}
-          onClick={() => onPick?.(it)}
+        <a
+          key={it.href}
+          href={it.href}
+          aria-current={it.current ? "page" : undefined}
         >
-          {it}
-        </button>
+          {it.label}
+        </a>
       ))}
-    </div>
+    </nav>
   )
 }
 

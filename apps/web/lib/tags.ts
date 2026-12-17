@@ -30,6 +30,10 @@ export function tagSlug(tag: Tag) {
   return tag.toLowerCase().replace(" ", "-")
 }
 
+export function tagHref(tag: Tag) {
+  return `/blog/tag/${tagSlug(tag)}`
+}
+
 // read from the text, so no timezone can move the day
 export function formatDate(date: string, style: "day" | "month") {
   const [year, month, day] = date.split("-").map(Number)

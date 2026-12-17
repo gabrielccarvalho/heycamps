@@ -113,6 +113,13 @@ export async function getPosts(): Promise<Post[]> {
     )
 }
 
+/** The tags in use. With only one there is nothing to choose, so none. */
+export async function getTags() {
+  const posts = await getPosts()
+  const tags = TAGS.filter((tag) => posts.some((post) => post.tag === tag))
+  return tags.length > 1 ? tags : []
+}
+
 export async function getPost(slug: string) {
   return (await slugs()).includes(slug) ? load(slug) : undefined
 }

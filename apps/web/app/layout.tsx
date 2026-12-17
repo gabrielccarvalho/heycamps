@@ -12,7 +12,14 @@ import "@workspace/ui/globals.css"
 import "./site.css"
 import { SiteNav } from "@/components/site-nav"
 import { ThemeProvider } from "@/components/theme-provider"
-import { AIR, BOOKING, EMAIL, SOCIAL, URL as SITE } from "@/lib/content"
+import {
+  AIR,
+  BOOKING,
+  EMAIL,
+  FEED_PATH,
+  SOCIAL,
+  URL as SITE,
+} from "@/lib/content"
 import { cn } from "@workspace/ui/lib/utils"
 
 const fontSans = localFont({
@@ -43,6 +50,7 @@ export const metadata: Metadata = {
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${SITE}/#person`,
   name: "Gabriel Carvalho",
   alternateName: ["Gabe Carvalho", name],
   url: SITE,
@@ -114,6 +122,7 @@ export default function RootLayout({
                   {s.label}
                 </TextLink>
               ))}
+              <TextLink href={FEED_PATH}>RSS</TextLink>
             </div>
           </footer>
         </ThemeProvider>

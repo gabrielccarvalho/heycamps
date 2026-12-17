@@ -1,12 +1,8 @@
 import * as React from "react"
 
-import { bitmap } from "@workspace/ui/lib/cells"
+import { bitmap, outline } from "@workspace/ui/lib/cells"
 import { NEXT, type Tone } from "@workspace/ui/lib/paint"
 import { cn } from "@workspace/ui/lib/utils"
-
-// One square, 0.82 of its place wide, as Services draws them.
-const CELL =
-  "h.46a.18.18 0 0 1 .18.18v.46a.18.18 0 0 1-.18.18h-.46a.18.18 0 0 1-.18-.18v-.46a.18.18 0 0 1 .18-.18z"
 
 // A word inside a title, written in cells that light up as it comes into view.
 function Lit({
@@ -20,14 +16,9 @@ function Lit({
   tone?: Tone
 }) {
   const id = React.useId()
-  const { rows, w } = bitmap(children)
-  const d = rows
-    .flatMap((row, y) =>
-      [...row].map((c, x) =>
-        c === "#" ? `M${(x + 0.18).toFixed(2)} ${y}${CELL}` : ""
-      )
-    )
-    .join("")
+  const word = bitmap(children)
+  const { w } = word
+  const d = outline(word)
 
   return (
     <span className={cn("hc-lit", className)} {...props}>

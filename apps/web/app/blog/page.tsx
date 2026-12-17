@@ -1,38 +1,11 @@
-import type { Metadata, ResolvingMetadata } from "next"
+import type { ResolvingMetadata } from "next"
 
-import { Lit } from "@workspace/ui/heycamps/lit"
+import { description, indexMetadata, PostIndex } from "@/components/post-index"
 
-import { PostGrid } from "@/components/post-grid"
-import { getPosts } from "@/lib/posts"
-
-const description =
-  "Notes on code, stories from the job, and the projects I’ve built."
-
-export async function generateMetadata(
-  _: unknown,
-  parent: ResolvingMetadata
-): Promise<Metadata> {
-  const { openGraph, twitter } = await parent
-  const title = "Blog · heycamps"
-  return {
-    title: "Blog",
-    description,
-    alternates: { canonical: "/blog" },
-    openGraph: { ...openGraph, title, description },
-    twitter: { ...twitter, title, description },
-  }
+export function generateMetadata(_: unknown, parent: ResolvingMetadata) {
+  return indexMetadata(parent, { title: "Blog", description, path: "/blog" })
 }
 
-export default async function Page() {
-  return (
-    <main id="main">
-      <section className="w story" id="blog">
-        <h1 className="display">
-          Things I’ve <Lit>learned</Lit>
-        </h1>
-        <p className="lead">{description}</p>
-        <PostGrid posts={await getPosts()} />
-      </section>
-    </main>
-  )
+export default function Page() {
+  return <PostIndex />
 }

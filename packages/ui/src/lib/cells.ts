@@ -50,3 +50,18 @@ export function bitmap(word: string): Bitmap {
     })
   return { rows, w: rows[0]!.length }
 }
+
+// One square, 0.82 of its place wide, as Services draws them.
+const CELL =
+  "h.46a.18.18 0 0 1 .18.18v.46a.18.18 0 0 1-.18.18h-.46a.18.18 0 0 1-.18-.18v-.46a.18.18 0 0 1 .18-.18z"
+
+/** The squares of a word as one SVG path, `w` by 9. */
+export function outline({ rows }: Bitmap) {
+  return rows
+    .flatMap((row, y) =>
+      [...row].map((c, x) =>
+        c === "#" ? `M${(x + 0.18).toFixed(2)} ${y}${CELL}` : ""
+      )
+    )
+    .join("")
+}

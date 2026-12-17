@@ -472,7 +472,11 @@
 
 /* a post's tag and, beside it, its date */
 .hc-tag { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin: 0; color: var(--ink-muted); }
-.hc-tag > span { padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); }
+.hc-tag > :is(span, a) { padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); text-decoration: none; }
+.hc-tag > a { position: relative; transition: background var(--time-quick) var(--ease-out); }
+.hc-tag > a::after { content: ""; position: absolute; inset: -8px 0; }
+.hc-tag > a:hover { background: color-mix(in srgb, var(--ink) 16%, transparent); }
+.hc-tag > a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 
 /* posts: a grid of tiles, each opened from anywhere on it */
 .hc-posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); margin: var(--space-12) 0 0; padding: 0; list-style: none; }
@@ -480,6 +484,9 @@
 .hc-posts__media { aspect-ratio: 16 / 10; }
 .hc-posts__say { padding: var(--space-6); }
 .hc-posts__media + .hc-posts__say { flex: 1; }
+/* with no picture above, the title opens the tile and the sentence closes it */
+.hc-posts__say:first-child { flex: 1; display: flex; flex-direction: column; }
+.hc-posts__say:first-child > .body { margin-top: auto; }
 .hc-posts__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hc-posts .hc-scene { height: 100%; }
 .hc-posts :is(h2, p) { margin: 0; text-wrap: pretty; overflow-wrap: break-word; }
@@ -491,12 +498,20 @@
 .hc-posts a:focus-visible { outline: none; }
 .hc-posts a:focus-visible::after { box-shadow: inset 0 0 0 2px var(--focus); }
 .hc-filter { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin-top: var(--space-12); }
-.hc-filter button { display: flex; align-items: center; gap: var(--space-2); min-width: 44px; height: 44px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ink-muted); font: inherit; transition: color var(--time-quick) var(--ease-out); }
-.hc-filter button::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--border); transition: background var(--time-quick) var(--ease-out); }
-.hc-filter button:hover, .hc-filter button[aria-pressed="true"] { color: var(--ink); }
-.hc-filter button[aria-pressed="true"]::before { background: var(--cell-green); }
-.hc-filter button:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.hc-filter a { display: flex; align-items: center; gap: var(--space-2); min-width: 44px; height: 44px; border-radius: 4px; color: var(--ink-muted); text-decoration: none; transition: color var(--time-quick) var(--ease-out); }
+.hc-filter a::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--border); transition: background var(--time-quick) var(--ease-out); }
+.hc-filter a:hover, .hc-filter a[aria-current] { color: var(--ink); }
+.hc-filter a[aria-current]::before { background: var(--cell-green); }
+.hc-filter a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 .hc-filter + .hc-posts { margin-top: var(--space-8); }
 @media (prefers-reduced-motion: reduce) {
-  .hc-posts a, .hc-posts > li::before, .hc-filter button, .hc-filter button::before { transition: none; }
+  .hc-tag > a, .hc-posts a, .hc-posts > li::before, .hc-filter a, .hc-filter a::before { transition: none; }
 }
+
+/* code, with its copy button over the corner */
+.hc-code { --pad: var(--space-6); position: relative; }
+.hc-code > button { position: absolute; top: calc(var(--pad) - 3px); right: var(--space-4); padding: var(--space-1) var(--space-3); border: 0; border-radius: 8px; background: var(--surface-inset); color: var(--ink-muted); cursor: pointer; transition: color var(--time-quick) var(--ease-out); }
+.hc-code > button::after { content: ""; position: absolute; inset: -8px; }
+.hc-code > button:hover { color: var(--ink); }
+.hc-code > button:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .hc-code > button { transition: none; } }

@@ -13,6 +13,11 @@ export const AVAILABLE = "Available now for new projects"
 
 export const EMAIL = "gabrielccarvalhopro@gmail.com"
 
+export const FEED_PATH = "/rss.xml"
+
+/** For `alternates.types`, so feed readers find the blog from any of its pages. */
+export const FEED = { "application/rss+xml": FEED_PATH }
+
 export const SECTIONS = [
   { label: "Services", id: "services" },
   { label: "Work", id: "work" },

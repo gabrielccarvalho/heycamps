@@ -234,12 +234,12 @@ Base unit 4px.
 | `.end`              | The shared contact section                                               |
 | `.story`            | A page that opens with its title: the blog and its posts                 |
 | `.facts`            | One slot per fact in a project post, with a hairline between them        |
-| `.cover`            | The picture between a post's header and its text                         |
+| `.cover`            | The picture or scene between a post's header and its text                |
 | `.prose`            | The text of a post, in one column of at most 42rem                       |
 | `.foot`             | The footer                                                               |
 
 - Content stays inside `.w`. Scenes run past it to the full window with `width: 100vw; margin-left: calc(50% - 50vw)`. `body` and `main` clip the overflow.
-- Sections have no background, border or divider. `Atmosphere` joins them. The exceptions are the first screens (`Backdrop` on home, `.intro::before` on About) and posts, where a hairline closes the header unless a picture does.
+- Sections have no background, border or divider. `Atmosphere` joins them. The exceptions are the first screens (`Backdrop` on home, `.intro::before` on About) and posts, where a hairline closes the header unless a picture, a scene or the facts do.
 - One bento per page, and never two grids of cards in a row.
 - Alternate loud and quiet. A scene is followed by open space.
 
@@ -250,6 +250,7 @@ layout.tsx   Atmosphere → skip link → SiteNav → {page} → Contact → foo
 /            Hero (Backdrop + Process) → Companies → Services → Orbit → Cases
 /about       Intro (Portrait) → Timeline
 /blog        Title → PostFilter → Posts
+/blog/tag/<tag>  The same page, with the posts of one tag
 /blog/<slug> Tag and date, title, lead, facts → cover → prose. One page per file in content/blog
 ```
 
@@ -439,18 +440,28 @@ The scene acts out the title, so someone who skips the words still gets the poin
 
 ### Posts
 
-The blog's grid: three columns, then two, then one, without a breakpoint. Each post is an `hc-tile`, lit by its `tone`, with an optional picture or scene at 16:10, then its tag and month, the title in `heading` and one sentence. The whole tile is the link and gets a little more light under the pointer. Without a picture or scene, the words sit at the bottom, as in `Services`.
+The blog's grid: three columns, then two, then one, without a breakpoint. Each post is an `hc-tile`, lit by its `tone`, with an optional picture or scene at 16:10, then its tag and month, the title in `heading` and one sentence. The whole tile is the link and gets a little more light under the pointer.
 
-`PostTag` puts the tag in a chip with the date beside it, on tiles and above a post’s title.
+With no picture or scene, the tag and title open the tile and the sentence closes it, so it holds its own beside a tall neighbor.
 
-`PostFilter` is the row of tags above it, with a square that lights up beside the chosen one, like the project names in `Orbit`. `PostGrid` in `apps/web` joins the two:
+`PostTag` puts the tag in a chip with the date beside it, on tiles and above a post’s title. Above a title the chip is a link to the other posts with that tag, through `href`.
 
-- A tag appears once it has a post, and the row appears once two tags do.
-- The choice is kept in the address, as `/blog?tag=dev-stories`. An unknown tag shows every post.
+`PostFilter` is the row of tags above the grid, with a square that lights up beside the current one, like the project names in `Orbit`. Each tag is a link to its own page, such as `/blog/tag/dev-stories`, so it can be shared and opened in a new tab. `PostIndex` in `apps/web` draws `/blog` and the tag pages.
+
+A tag gets its page once it has a post, and the row and the pages appear once two tags do. Until then the chip above a title leads to `/blog`.
 
 ### Prose
 
-`.prose` in `site.css` styles what Markdown makes: headings, lists, quotes, rules, tables, images and code. Code blocks and wide tables scroll inside their own box. Code is colored at build time with `github-dark-default` and `github-light-default`, which keep every token above 4.5:1 on `--surface`.
+`.prose` in `site.css` styles what Markdown makes: headings, lists, task lists, quotes, rules, tables, images, footnotes and code. The text is `--ink`, because people read it for minutes. `--ink-muted` is for file names and line numbers.
+
+- `##` and `###` headings link to themselves and show a # under the pointer, so a section can be shared. Don’t put a link inside one.
+- Code blocks and wide tables scroll inside their own box. Code is colored at build time with `github-dark-default` and `github-light-default`, which keep every token above 4.5:1 on `--surface`.
+- After the language, `title="cart.ts"` names the file, `{2}` marks a line and `showLineNumbers` numbers them.
+- Images take their size from the file, so nothing moves as they load.
+
+### CodeBlock
+
+The `pre` of a post, with a Copy button over its corner. Long lines scroll clear of the button. If the browser refuses to copy, the code is selected instead.
 
 ### Lit
 
@@ -574,6 +585,8 @@ When drawing a scene:
 | Share image    | 1200 × 630         | PNG    |
 | App icons      | 192 and 180 square | PNG    |
 
+**Share images of posts.** `opengraph-image.tsx` beside the post page draws one per post at build time: its title, its lit word and a floor of squares in its `tone`. It can’t read the tokens, so it repeats the dark ones.
+
 **Company logos.** In `apps/web/public/img/companies`, shown as 48px squares with `--radius-md` corners and a `--border` outline, so light logos keep their edge on a light page. Keep their own colors and background. The company name is always beside them, so `alt` is empty.
 
 ## CSS conventions
@@ -591,7 +604,7 @@ When drawing a scene:
 
 ### Write a post
 
-Add one file to `apps/web/content/blog`. Its name is the address, so `faster-carts.mdx` is `/blog/faster-carts`. The grid, the sitemap and the search metadata pick it up.
+Add one file to `apps/web/content/blog`. Its name is the address, so `faster-carts.mdx` is `/blog/faster-carts`. The grid, the sitemap, the RSS feed, the search metadata and the share image pick it up.
 
 ````mdx
 export const post = {
@@ -618,11 +631,11 @@ const open = true
 
 - `title`, `tag`, `date` and `text` are needed. `tag` is `Tech`, `Dev Stories` or `Projects`.
 - `lit` is the last word of the title, drawn in cells, in lowercase a to z. `tone` is its light, green if left out.
-- `image` is a file in `apps/web/public`. It shows on the card and under the header.
+- `image` is a file in `apps/web/public`. It shows on the card and under the header. Without one, a project shows its scene in both places.
 - A project adds `project`, with its `client`, its `facts` and, if it has them, a `scene` and a link (`href` and `action`). Copy `octobot.mdx`.
 - Start headings at `##`, because the title is the `h1`.
 - A component can be imported at the top of the file and used in the text.
-- A mistake in these details stops the build and names the file and the field. Images inside the text aren’t checked, so look at the post once.
+- A mistake in these details stops the build and names the file and the field. So does an image in the text that isn’t in `public`.
 
 ### Add a page
 
@@ -664,7 +677,7 @@ The nav uses plain links, so each page is a full load. If you move it to `next/l
 
 Found while writing this and not fixed.
 
-1. **Tokens nobody uses.** `--space-64`, `--shadow-box`, `--focus-ring` and the yellow and purple inks.
+1. **Tokens nobody uses.** `--shadow-box`, `--focus-ring` and the yellow and purple inks.
 2. **Tailwind `@source` paths.** Two lines in `globals.css` point to `packages/apps` and `packages/components`, which don't exist. The app's own path is one level higher: `../../../../apps`.
 3. **Reduced motion is read once by the canvases.** `Stage`, `Atmosphere`, `Portrait`, `Orbit` and the `Services` word notice a change only after a reload. `Process` follows it live.
 4. **`hc-services__sr` is shared.** `Lit` and `Contact` use it too, so it deserves a general name.
@@ -688,5 +701,5 @@ The artifact describes the first version of the system. Where they differ, this 
 | Logo                   | "No logo file yet", plus a drawn `Mark` component             | An image, `logo.webp`. No `Mark`                                                         |
 | Pages                  | Home only                                                     | Home, About and the blog, with shared chrome in the layout                               |
 | Light theme words      | The lights                                                    | Deeper `--cell-*` colors                                                                 |
-| New components         |                                                               | `Lit`, `Portrait`, `Timeline`, `Posts`                                                   |
+| New components         |                                                               | `Lit`, `Portrait`, `Timeline`, `Posts`, `CodeBlock`                                      |
 | Not in the code        | `Box`, `Shipped`, `Showcase`, `Wordmark`, `Mark`              | Not brought over. Their unused styles are gone too                                       |
