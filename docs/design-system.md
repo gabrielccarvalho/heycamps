@@ -121,7 +121,7 @@ Pixel words and the active step of the hero headline use these. In dark they mat
 | `--orange-ink` | `#ffa264` | `#a8460a` | Failed, removed. Also shadcn's `destructive` |
 | `--purple-ink` | `#b794ff` | `#6a35d9` | Highlights, code                             |
 
-Use these for small status text, always with a word beside the color. The hero’s availability line uses `--green-ink`, and its words are `AVAILABLE` in `content.ts`.
+Use these for small status text, always with a word beside the color. The hero’s availability line uses `--green-ink`, and its words are `AVAILABLE` in `content.ts`; leave it empty to hide the line.
 
 ### Contrast
 

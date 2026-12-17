@@ -9,7 +9,7 @@ export const URL = "https://heycamps.dev"
 export const BOOKING = "https://calendly.com/gabrielccarvalhopro/30min"
 
 /** Shown under the hero buttons. Empty it when there is no room for new work. */
-export const AVAILABLE = "Available now for new projects"
+export const AVAILABLE = ""
 
 export const EMAIL = "gabrielccarvalhopro@gmail.com"
 
