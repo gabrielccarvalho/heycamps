@@ -1,3 +1,5 @@
+import { Flow, MindMap } from "@workspace/ui/heycamps/diagram"
+
 export const post = {
   title: "GitHub alerts you notice",
   lit: "notice",
@@ -9,7 +11,7 @@ export const post = {
     client: "OctoBot",
     scene: "ping",
     facts: [
-      ["When", "Jul 2026 – now"],
+      ["When", "Jun 2026 – now"],
       ["My part", "Everything, from idea to launch"],
       ["Built with", "TypeScript, Node, discord.js, Next.js"],
     ],
@@ -20,18 +22,116 @@ export const post = {
 
 ## The problem
 
-Review requests and failed checks are easy to miss, and you find out when someone asks why you haven’t answered.
+Review requests and failed checks are easy to miss. GitHub does tell you, in an inbox you have to remember to open or an email among many others. You find out when someone asks why you haven’t answered.
 
-## What I built
+I wanted those alerts as Discord messages, at first only for me and a few friends.
 
-A bot you connect once. It covers every repository your account can open, and you choose which alerts reach your direct messages.
+![The OctoBot website, with a Discord message that says a pull request was merged](/img/blog/octobot-site.webp)
 
-It checks GitHub about once a minute, and is built to ride out GitHub’s own outages without losing alerts.
+## The first version lasted three days
 
-A daily summary of your pull requests, and the website that explains it all.
+In June I built it the usual way: GitHub calls the bot whenever something happens. This is called a webhook. It’s instant, and it worked.
+
+Then I thought about someone else using it. Each repository or organization needs an admin to add the webhook, and most people aren’t the admin of the projects they work on. People also had to type their own GitHub username, so a typo meant silence.
+
+The real issue wasn’t delivering alerts. It was everything you had to do before the first one arrived.
+
+| | GitHub calls the bot | The bot asks GitHub |
+| :-- | :-- | :-- |
+| Setup | An admin, for every repository or organization | One person, once |
+| Covers | Only where it was added | Every repository your account can open |
+| Who you are | You type your username | GitHub confirms it |
+| Speed | Instant | About a minute |
+
+Three days later I replaced it. You connect your account once, and the bot reads your notifications for you. I gave up a minute of speed to remove nearly all of the setup.
+
+## One check, about once a minute
+
+Asking GitHub again and again sounds wasteful. But GitHub lets you say “only if something changed since last time”, and a “nothing new” answer doesn’t count against your limit. Most checks end there.
+
+<Flow
+  caption="What happens on every check"
+  tone="orange"
+  steps={[
+    {
+      title: "Ask what changed",
+      text: "The bot sends the time of the last answer along with the question.",
+    },
+    {
+      title: "Keep what you chose",
+      text: "You pick the kinds of alerts you want, and the rest is dropped.",
+    },
+    {
+      title: "Skip what you’ve seen",
+      text: "Every alert sent is remembered, so none arrives twice.",
+    },
+    {
+      title: "Find out what happened",
+      text: "The bot reads the pull request’s history to name the event.",
+    },
+  ]}
+  ends={[
+    { title: "It’s news", text: "You get a message that says what happened and who did it." },
+    { title: "You did it", text: "No message. You already know." },
+  ]}
+/>
+
+## Saying what happened
+
+The early messages often said “Activity on your PR”, which is hardly better than nothing.
+
+GitHub’s notifications come with a reason, and I had read it as *what happened*. It really means *why you’re being told*. If you opened the pull request, the reason is nearly always “you’re the author”, whether someone approved it or the tests failed.
+
+So the bot now looks at the pull request’s timeline, finds the event that matches the notification and names it: approved, changes requested, merged, new comment, checks failed.
+
+That led to a funnier bug. Approve a colleague’s pull request, and the bot would congratulate you: “Your PR was approved”. It now checks who wrote the pull request and who acted, and stays quiet about things you did yourself.
+
+## When GitHub goes down
+
+GitHub’s notifications once failed for about an hour. The bot sent nothing, and that was the problem: from the outside, a broken bot looks just like a quiet day.
+
+I changed three things.
+
+<MindMap
+  caption="What the bot does in an outage"
+  tone="orange"
+  root="GitHub stops answering"
+  branches={[
+    {
+      title: "Tell people",
+      items: ["One message after three failed checks in a row", "Nothing for them to do"],
+    },
+    {
+      title: "Ease off",
+      items: ["Wait longer after each failure", "Never more than 15 minutes"],
+    },
+    {
+      title: "Catch up",
+      items: ["Ask for everything since the last good answer", "Include what was already read on GitHub"],
+    },
+  ]}
+/>
+
+The last one is easy to miss. The bot used to ask only for unread notifications, so anything you opened on GitHub during the outage was gone by the time it recovered.
+
+The waiting time fits in a few lines:
+
+```ts title="poller.ts"
+const floor = Math.max(baseIntervalMs, maxPollIntervalSec * 1000);
+if (failedTicks <= 0) return floor;
+return Math.min(floor * 2 ** (failedTicks - 1), Math.max(floor, capMs));
+```
 
 ## Earning trust
 
-A bot that can read private repositories has to be careful. OctoBot never changes anything on GitHub, encrypts every access token and erases your data when you disconnect.
+A bot that can read private repositories has to be careful, and there is a catch I’d rather say out loud. The GitHub permission that covers private repositories also allows changes. There is no read-only version of it for this kind of app. OctoBot never changes anything, but you shouldn’t have to take my word for it.
 
-The code is public, so anyone can check.
+- **The code is public.** Anyone can check what it does with that access.
+- **Access tokens are encrypted** before they’re saved, and the key is kept apart from them.
+- **Leaving is one command.** It disconnects your account and deletes your access token.
+
+## Where it is now
+
+OctoBot is live and free to use, with a daily summary of the pull requests waiting on you and more than 250 automated tests behind it.
+
+Asking every minute won’t scale forever. If it outgrows that, the next step is an official GitHub App, which brings webhooks back without the setup that made me drop them.

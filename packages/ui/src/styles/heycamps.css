@@ -515,3 +515,60 @@
 .hc-code > button:hover { color: var(--ink); }
 .hc-code > button:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .hc-code > button { transition: none; } }
+
+/* diagrams: a mind map and a flow, joined by a trail of small squares */
+.hc-diagram {
+  --cell: 4px;
+  --trail: var(--cell-green);
+  /* rounded to whole squares, so one piece of trail runs into the next */
+  --across: linear-gradient(to right, var(--trail) 50%, transparent 0) 0 0 / calc(2 * var(--cell)) var(--cell) round no-repeat;
+  --down: linear-gradient(to bottom, var(--trail) 50%, transparent 0) 0 0 / var(--cell) calc(2 * var(--cell)) no-repeat round;
+  margin-left: 0;
+  margin-right: 0;
+}
+.hc-diagram:has([data-tone="yellow"]) { --trail: var(--cell-yellow); }
+.hc-diagram:has([data-tone="orange"]) { --trail: var(--cell-orange); }
+.hc-diagram:has([data-tone="purple"]) { --trail: var(--cell-purple); }
+.hc-diagram :is(.hc-map, .hc-flow) { padding: var(--space-8); font-size: 14px; line-height: 20px; }
+.hc-diagram :is(p, ul, ol, li) { margin: 0; text-wrap: pretty; }
+.hc-diagram .hc-tile li > :is(p, ul) { margin: 0; }
+.hc-diagram :is(.hc-map, .hc-flow) :is(ul, ol) { padding: 0; list-style: none; }
+.hc-diagram :is(.hc-map__title, .hc-flow__title) { font-size: 16px; line-height: 24px; font-weight: 600; }
+.hc-diagram :is(.hc-map__items, .hc-flow__text) { color: var(--ink-muted); }
+
+.hc-map__root { font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.02em; }
+.hc-diagram .hc-map__branches { margin-top: var(--space-3); }
+/* each branch draws its own piece of trail, so the last one ends at its title */
+.hc-diagram .hc-map__branches > li { position: relative; margin: 0; padding: var(--space-3) 0 var(--space-3) 36px; }
+.hc-map__branches > li::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: var(--cell); background: var(--down); }
+.hc-map__branches > li:last-child::before { bottom: auto; height: 24px; }
+.hc-map__branches > li::after { content: ""; position: absolute; top: 22px; left: 0; width: 28px; height: var(--cell); background: var(--across); }
+.hc-diagram .hc-map__items > li { margin: var(--space-1) 0 0; }
+
+.hc-diagram .hc-flow li { position: relative; margin: 0; padding: 0 0 var(--space-6) 36px; }
+.hc-flow__steps > li::before { content: ""; position: absolute; top: 24px; bottom: 0; left: 4px; width: var(--cell); background: var(--down); }
+.hc-flow__steps:last-child > li:last-child::before { display: none; }
+.hc-flow__steps > li::after { content: ""; position: absolute; top: 6px; left: 0; width: 12px; height: 12px; border-radius: 3px; background: var(--trail); }
+.hc-flow__ends > li::before { content: ""; position: absolute; top: 0; bottom: 0; left: 4px; width: var(--cell); background: var(--down); }
+.hc-flow__ends > li:last-child::before { bottom: auto; height: 14px; }
+.hc-flow__ends > li::after { content: ""; position: absolute; top: 10px; left: 4px; width: 24px; height: var(--cell); background: var(--across); }
+.hc-diagram .hc-flow > :last-child > li:last-child { padding-bottom: 0; }
+
+@container (min-width: 560px) {
+  .hc-map { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); align-items: center; column-gap: var(--space-6); }
+  .hc-diagram .hc-map__branches { position: relative; margin-top: 0; }
+  .hc-map__branches::before { content: ""; position: absolute; top: 50%; right: 100%; width: var(--space-6); height: var(--cell); background: var(--across); }
+  .hc-diagram .hc-map__branches > li { padding-top: var(--space-4); padding-bottom: var(--space-4); }
+  .hc-map__branches > li::after { top: 26px; }
+  .hc-map__branches > li:first-child::before { top: 26px; }
+  .hc-map__branches > li:last-child::before { height: 28px; }
+  /* the endings stand side by side, under a trail that reaches the last one */
+  .hc-diagram .hc-flow__ends { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: var(--space-6); }
+  .hc-flow__ends::before { content: ""; position: absolute; top: 0; left: 4px; width: calc((100% + var(--space-6)) * (var(--n) - 1) / var(--n) + var(--cell)); height: var(--cell); background: var(--across); }
+  .hc-diagram .hc-flow__ends > li { padding: 32px 0 0; }
+  .hc-flow__ends > li::before, .hc-flow__ends > li:last-child::before { bottom: auto; height: 20px; }
+  .hc-flow__ends > li::after { display: none; }
+}
+@container (max-width: 400px) {
+  .hc-diagram :is(.hc-map, .hc-flow) { padding: var(--space-6) var(--space-4); }
+}

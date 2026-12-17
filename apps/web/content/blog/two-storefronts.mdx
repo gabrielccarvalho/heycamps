@@ -1,3 +1,5 @@
+import { Flow, MindMap } from "@workspace/ui/heycamps/diagram"
+
 export const post = {
   title: "One theme, two stores",
   lit: "stores",
@@ -18,16 +20,107 @@ export const post = {
 
 ## The problem
 
-The brand needed a second store on its own domain, with different wording. A copy of the theme would have meant making every later change twice.
+The brand wanted a second store on its own domain. It would look the same, but with different wording, a smaller range of products and no subscriptions.
 
-## What I built
+The quick answer is to copy the theme and edit the copy. It works on launch day. After that, every fix, banner and redesign has to be made twice, and sooner or later someone forgets the second one.
 
-One theme that knows which domain it is on. Menus, links and page sections change to match, and the team can edit the settings in Shopify.
+## The real issue
 
-A rule that asks Google to leave the second domain out, so the two stores don’t compete in search.
+Changing the words was the easy part. Shopify was serving two domains from one store, and almost nothing in that store knew it. The menu, search, the cart and the apps all assumed there was a single site.
 
-Fixes for what breaks when two domains share a store, such as a cart that would not let people remove items.
+So the work was finding every place that made that assumption.
+
+<MindMap
+  caption="Everything that had to know which store it was in"
+  tone="yellow"
+  root="Which store is this?"
+  branches={[
+    {
+      title: "What people read",
+      items: ["Menu and footer", "Page sections and slides", "Frequent questions"],
+    },
+    {
+      title: "What people can buy",
+      items: ["Search results", "The “Shop all” link", "Subscriptions"],
+    },
+    {
+      title: "What people never see",
+      items: ["The address the cart talks to", "What Google is told"],
+    },
+  ]}
+/>
+
+## One question, asked everywhere
+
+Both stores run the same theme. When a page is built, the theme looks at the domain the visitor is on and compares it with one saved in the settings.
+
+```liquid title="A simplified version of the check"
+{%- assign is_second_store = false -%}
+{%- if request.host contains settings.second_domain -%}
+  {%- assign is_second_store = true -%}
+{%- endif -%}
+```
+
+I had typed the domain straight into the code at first, and moved it to a setting the next day. That paid off: the second store changed its domain within a few months, and the check only needed a new value in the settings.
+
+## Letting the team decide
+
+A check in the code is only useful to developers. The people who write the pages also needed a say, so I added a checkbox to the sections in Shopify’s editor that says which store the content is for.
+
+My first version could only hide a section from the second store. That left no way to show something there and nowhere else. I changed the rule so a section appears when its checkbox matches the store, and it then worked in both directions. The team could place two versions of a banner next to each other, one for each store.
+
+<Flow
+  caption="How a page decides what to show"
+  tone="yellow"
+  steps={[
+    {
+      title: "Someone opens a page",
+      text: "The theme reads the domain they came in on.",
+    },
+    {
+      title: "Each section checks its box",
+      text: "The box says which of the two stores the content is for.",
+    },
+  ]}
+  ends={[
+    { title: "It matches", text: "The section is part of the page." },
+    { title: "It doesn’t", text: "The section is left out before the page is sent." },
+  ]}
+/>
+
+## The parts that fought back
+
+### Search found everything
+
+Shopify’s search covers the whole store, whatever the domain. Products that weren’t sold on the second site still turned up in its results.
+
+Each product now carries a marker that says which store it belongs to, and the results page filters by it. The number above the results needed its own fix, because Shopify was still counting the products we had taken out.
+
+### The cart wouldn’t let go
+
+On the second domain, people could add an item to the cart but not remove it.
+
+The cart came from an app, and the theme was giving that app the store’s main address. From the second domain, every request went to a different site. The fix was one line: give it the address the visitor is really on.
+
+```liquid title="The cart’s address, before and after" {2}
+shop_url: {{ shop.secure_url | json }}
+shop_url: {{ request.host | prepend: 'https://' | json }}
+```
+
+### Subscriptions kept coming back
+
+The second store doesn’t sell subscriptions. Taking the option off the product page was simple, because the theme draws that page. The cart’s “upgrade to a subscription” button was drawn by the app, after the page had loaded.
+
+The theme now listens for the cart opening, loading and changing, and hides the button each time. It’s a workaround, not something I’d call elegant. The app offered no setting for it by domain.
+
+### Two stores, one set of pages
+
+Two domains with nearly the same pages can end up competing in search. The second one asks Google to leave it out of the results, so the main store keeps its place.
 
 ## What it changed
 
-There is one theme to look after, so a fix made for one store is there for the other.
+- **One theme to look after.** A fix made for one store is there for the other.
+- **Content without a developer.** The team chooses what each store shows in the editor they already used.
+- **It outlived the version it was written for.** Later that year the team moved to a newer release of the theme, and the two-store rules moved with it.
+
+There is a cost. Every section that differs repeats the same small check, and anyone adding a new one has to remember it. I still think that’s a better deal than remembering a whole second theme.

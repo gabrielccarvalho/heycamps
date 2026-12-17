@@ -1,3 +1,5 @@
+import { Flow, MindMap } from "@workspace/ui/heycamps/diagram"
+
 export const post = {
   title: "Making custom orders easier",
   lit: "easier",
@@ -20,16 +22,131 @@ export const post = {
 
 Nothing this brand makes to order is ready on a shelf. Customers choose, size and preview each piece before they can buy it, so there are many steps where an order can stall.
 
-## What I built
+## The real issue
 
-Delivery dates and in-store pickup on the product page, so people know when they will get an order before they start it.
+A normal product page answers “do I want this?”. A made-to-order page has to answer several more questions before anyone will start, and the answers were spread around. Some depended on the season or a store’s opening hours, and some sat behind a login.
 
-A gift card lookup anyone can use without signing in. It still shows an amount when there is no live balance.
+I joined the storefront team in July 2025. Much of my work since then has been bringing those answers to where people ask.
 
-A product gallery and a button that stays in reach on phones, so the next step is always in view.
+<MindMap
+  caption="What people need to know before they start an order"
+  tone="green"
+  root="Should I start this order?"
+  branches={[
+    {
+      title: "When will I have it?",
+      items: ["A delivery date for this piece", "Pickup at a store nearby"],
+    },
+    {
+      title: "How do I pay?",
+      items: ["What is left on a gift card"],
+    },
+    {
+      title: "What do I do next?",
+      items: ["A button that stays in reach", "A cart that tells the truth"],
+    },
+    {
+      title: "Can I use this at all?",
+      items: ["With a keyboard", "With a screen reader", "At 400% zoom"],
+    },
+  ]}
+/>
+
+## A date before the first step
+
+There is no single delivery time for something that doesn’t exist yet. It depends on the product, how it’s made, where it’s going and the time of year.
+
+In the first version, the product page worked much of this out by itself, so a new holiday date or a change of wording meant changing the page’s code. We moved those rules to the server. The page now asks for them and shows the one that fits.
+
+<Flow
+  caption="How the product page finds its delivery message"
+  tone="green"
+  steps={[
+    {
+      title: "Describe the order",
+      text: "What the product is, how it’s made and today’s date.",
+    },
+    {
+      title: "Find the rule that fits",
+      text: "Holiday rules apply only between their own dates.",
+    },
+    {
+      title: "Look for a zip code",
+      text: "One entered earlier in the visit is remembered.",
+    },
+  ]}
+  ends={[
+    { title: "There is one", text: "The page shows when the order should arrive." },
+    { title: "Not yet", text: "The page asks for it, right where the date will be." },
+  ]}
+/>
+
+Pickup came next. The page shows whether a piece can be collected at the chosen store and when it would be ready.
+
+It also taught me something about filters. On some collections you could pick a store that had nothing to collect, and land on an empty page with no explanation. The list of stores and the list of products were each following their own rules. Now the stores come from the products on the page, so the two can’t disagree.
+
+## A gift card that always answers
+
+Checking a balance used to mean signing in. I built a page where anyone can type a code, then worked back through what happened behind it.
+
+- **Finding the card.** The old lookup could go through cards one at a time until a code matched. It now asks the database for that one card.
+- **Reading the balance.** Shopify holds the live amount. We keep each answer for a minute, so repeat checks don’t call it again.
+- **Saying what went wrong.** A problem on our side used to say the card wasn’t found. That’s a worrying thing to read about money you were given.
+
+Some cards have no live balance in Shopify at all. For those the page shows the original value, and says that’s what it is.
+
+<Flow
+  caption="What the gift card page can answer"
+  tone="green"
+  steps={[
+    { title: "Type a code", text: "No account needed." },
+    { title: "Look for the card", text: "Then ask Shopify what is left on it." },
+  ]}
+  ends={[
+    { title: "Balance found", text: "The amount left today." },
+    { title: "No live balance", text: "The original value, labeled as such." },
+    { title: "Something broke", text: "An error that doesn’t blame the card." },
+  ]}
+/>
+
+## A cart that tells the truth
+
+One bug was almost invisible. If the cart service refused an item, the page could still carry on as if it had been added.
+
+The cause is a habit of the web itself. A browser’s `fetch` only fails when the network does. If a server answers “no”, that counts as an answer.
+
+```js title="The idea of the fix" {2}
+const response = await fetch(cartUrl, order)
+if (!response.ok) throw new Error(`Cart said ${response.status}`)
+```
+
+Failed saves and cart errors now show a message to the customer and send a report to the team, so we hear about them first.
+
+## The next step, always in view
+
+On phones, the button that starts an order scrolled away while people looked at photos. I added one that stays at the bottom of the screen. It steps aside when the real options come into view, and again at the footer, so it never covers what it points to.
+
+On larger screens the gallery gained a strip of thumbnails, and what’s included moved up, right under the photos.
 
 ## Making it work for everyone
 
-I fixed parts of the order flow for people who use a keyboard, a screen reader or 400% zoom: focus, dialogs, labels, contrast and controls that were cut off.
+Parts of the order flow only worked with a mouse and good eyesight. Most causes were small:
 
-Then I added automatic accessibility scans to the release process. The team gets an alert when a scan of the live store fails.
+| What was wrong | Who it stopped | What I changed |
+| :-- | :-- | :-- |
+| Controls that looked like buttons but weren’t | Keyboard and screen reader users | Made them real buttons, with names |
+| Dialogs that opened without taking focus | Anyone not using a mouse | Focus moves in, stays in and goes back after |
+| Controls that covered the preview at 400% zoom | People who enlarge the page | They now move with the page |
+| Pale text on steps and labels | People with low vision | Darker colors that meet the contrast standard |
+
+Fixing them once isn’t enough, because a busy store changes every week. I added an automatic scan that opens six key pages after each release and compares what it finds with the problems we already know. New ones stand out in the report.
+
+It reports and doesn’t block a release. Scans also catch only part of what a person would, so they add to testing by hand and don’t replace it.
+
+## What it changed
+
+- **Fewer unknowns.** People see a delivery date, a pickup option and a gift card balance before they commit.
+- **Less waiting on developers.** Seasonal delivery rules live on the server, not in the page’s code.
+- **More people can finish.** The steps I fixed work with a keyboard, a screen reader and a page at 400%.
+
+I’m still on this project, and the list keeps moving. The latest addition brought delivery dates to ready-made items and physical gift cards.

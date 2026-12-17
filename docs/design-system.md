@@ -93,6 +93,7 @@ Lights appear in these places and nowhere else:
 | :----------------------------------------- | :------------------------------------------------------------------------ |
 | Behind every page                          | `Atmosphere`                                                              |
 | Behind the first screen                    | `Backdrop` on home, `.intro::before` on About                             |
+| The trail of a diagram in a post           | `MindMap`, `Flow`                                                         |
 | Inside scenes                              | `Services` tiles, `Process`, `Cases`, the floors of `Orbit` and `Contact` |
 | One word of a title, in cells              | `Services`, `Lit`                                                         |
 | The active step of the hero headline       | `.hc-steps`, mixed 72% with `--ink`                                       |
@@ -463,6 +464,16 @@ A tag gets its page once it has a post, and the row and the pages appear once tw
 
 The `pre` of a post, with a Copy button over its corner. Long lines scroll clear of the button. If the browser refuses to copy, the code is selected instead.
 
+### MindMap and Flow
+
+Pictures of an idea for a post, made of real text and a trail of small squares. Import them from `@workspace/ui/heycamps/diagram` at the top of the file.
+
+- `MindMap` shows one idea, its `root`, and what it breaks into: two to four `branches`, each with a `title` and one to three short `items`.
+- `Flow` shows `steps` in order and, if they differ, up to three `ends`. A step is a `title` and one sentence in `text`.
+- Both need a `caption`, which says what the picture shows, and take the post’s `tone`. The trail uses `--cell-*`, so it can be seen in light.
+- With 560px of room the branches sit beside the root and the endings side by side. With less, everything hangs from one trail on the left.
+- Use one when the shape is the point, such as a decision or many parts of one problem. For a comparison, write a table.
+
 ### Lit
 
 A pixel word inside a title. It lights up from left to right as it scrolls into view.
@@ -634,7 +645,8 @@ const open = true
 - `image` is a file in `apps/web/public`. It shows on the card and under the header. Without one, a project shows its scene in both places.
 - A project adds `project`, with its `client`, its `facts` and, if it has them, a `scene` and a link (`href` and `action`). Copy `octobot.mdx`.
 - Start headings at `##`, because the title is the `h1`.
-- A component can be imported at the top of the file and used in the text.
+- A component can be imported at the top of the file and used in the text. For a diagram, copy one from `octobot.mdx`.
+- A project post goes from the problem to the real issue, what was built, what went wrong and what it changed. Check every claim against the code, and say what the work does not do.
 - A mistake in these details stops the build and names the file and the field. So does an image in the text that isn’t in `public`.
 
 ### Add a page
@@ -701,5 +713,5 @@ The artifact describes the first version of the system. Where they differ, this 
 | Logo                   | "No logo file yet", plus a drawn `Mark` component             | An image, `logo.webp`. No `Mark`                                                         |
 | Pages                  | Home only                                                     | Home, About and the blog, with shared chrome in the layout                               |
 | Light theme words      | The lights                                                    | Deeper `--cell-*` colors                                                                 |
-| New components         |                                                               | `Lit`, `Portrait`, `Timeline`, `Posts`, `CodeBlock`                                      |
+| New components         |                                                               | `Lit`, `Portrait`, `Timeline`, `Posts`, `CodeBlock`, `MindMap`, `Flow`                   |
 | Not in the code        | `Box`, `Shipped`, `Showcase`, `Wordmark`, `Mark`              | Not brought over. Their unused styles are gone too                                       |
