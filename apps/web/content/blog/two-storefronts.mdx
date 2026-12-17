@@ -1,0 +1,33 @@
+export const post = {
+  title: "One theme, two stores",
+  lit: "stores",
+  tag: "Projects",
+  date: "2026-12-16",
+  text: "A second Shopify storefront with its own wording and links, run from the theme the team already had.",
+  tone: "yellow",
+  project: {
+    client: "A pet care brand",
+    scene: "twins",
+    facts: [
+      ["When", "Jan – May 2025"],
+      ["My part", "Storefront engineer"],
+      ["Built with", "Shopify, Liquid, JavaScript"],
+    ],
+  },
+}
+
+## The problem
+
+The brand needed a second store on its own domain, with different wording. A copy of the theme would have meant making every later change twice.
+
+## What I built
+
+One theme that knows which domain it is on. Menus, links and page sections change to match, and the team can edit the settings in Shopify.
+
+A rule that asks Google to leave the second domain out, so the two stores don’t compete in search.
+
+Fixes for what breaks when two domains share a store, such as a cart that would not let people remove items.
+
+## What it changed
+
+There is one theme to look after, so a fix made for one store is there for the other.
