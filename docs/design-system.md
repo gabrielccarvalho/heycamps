@@ -48,6 +48,9 @@ Three rules explain most decisions:
 | `apps/web/app/site.css`                       | Page layout: columns, section gaps, hero, intro, footer                         |
 | `apps/web/app/layout.tsx`                     | Shared chrome: `Atmosphere`, skip link, nav, `Contact`, footer                  |
 | `apps/web/lib/content.ts`                     | Words, projects, career, and where the background light sits                    |
+| `apps/web/content/blog/`                      | The posts, one MDX file each                                                    |
+| `apps/web/lib/posts.ts`                       | Reads the posts and stops the build when one is wrong                           |
+| `apps/web/mdx-components.tsx`                 | What links, images and tables in a post turn into                               |
 
 Import components by path: `@workspace/ui/heycamps/button`.
 
@@ -153,7 +156,7 @@ Geist for almost everything, Geist Mono for a few jobs. Both are variable fonts 
 | `body`    | 16 / 26      | 400    | normal   | Running text                                                              |
 | `small`   | 14 / 20      | 500    | normal   | Buttons, nav, metadata, footer                                            |
 | `caption` | 13 / 18      | 400    | normal   | The smallest text. Today only the tags in the `layers` scene              |
-| `code`    | 14 / 22 mono | 400    | normal   | Real code, commands, file names. Not used on a page yet                   |
+| `code`    | 14 / 22 mono | 400    | normal   | Real code, commands, file names. `.prose` sets the same size in posts     |
 | `label`   | 16 / 24 mono | 400    | normal   | The line above the company logos                                          |
 
 At 760px and below:
@@ -171,7 +174,7 @@ Rules:
 - **Mono under a headline.** The paragraph below a hero, intro, section or contact title is Geist Mono at 16 / 26. Put `lead` on it, and `site.css` does the rest inside `.hero`, `.part`, `.intro`, `.story` and `.hc-contact__text`.
 - **One big thing at a time.** Items listed under a `display` title are named in `heading`, not `title`. On phones `title` is too close to `display` (36 against 44) to read as a level below it.
 - **Headlines stay at 600.** For more emphasis, add space.
-- **No eyebrows.** A section starts with its title. `Companies` is the exception, because its label is all the text it has.
+- **No eyebrows.** A section starts with its title. `Companies` is the exception, because its label is all the text it has, and so is a post, which shows its tag and date above the title.
 - **Balance and wrap.** Headlines use `text-wrap: balance` and paragraphs `pretty`. Keep text under about 70 characters a line.
 - **Figures that line up** use `font-variant-numeric: tabular-nums`, as the timeline years do.
 
@@ -184,7 +187,7 @@ A word in a title can be written in cells. `Lit` does it for any title, and `Ser
 - A letter is seven cells tall plus two for descenders, at `0.107em` per cell. It scales with the title and matches Geist's height.
 - Never use it for buttons, body text, labels or loading states.
 
-Current words: "shipped" in yellow, "look" in orange, "easier" in green, "stores" in yellow, "notice" in orange, "Gabe" in orange, "worked" in green, "building" in purple.
+Current words: "shipped" in yellow, "look" in orange, "easier" in green, "stores" in yellow, "notice" in orange, "Gabe" in orange, "worked" in green, "building" in purple, "learned" in green. The first three case titles show theirs on their own posts, and any post can light its last word with `lit`.
 
 ## Space, size and shape
 
@@ -229,7 +232,10 @@ Base unit 4px.
 | `.intro`            | Picture and words side by side, stacked on phones                        |
 | `.hero`             | The first screen of home                                                 |
 | `.end`              | The shared contact section                                               |
-| `.story`            | One case study, with `.facts` and then `.tell` for its parts             |
+| `.story`            | A page that opens with its title: the blog and its posts                 |
+| `.facts`            | The short list of facts in a project post                                |
+| `.cover`            | The picture between a post's header and its text                         |
+| `.prose`            | The text of a post, in one column of at most 42rem                       |
 | `.foot`             | The footer                                                               |
 
 - Content stays inside `.w`. Scenes run past it to the full window with `width: 100vw; margin-left: calc(50% - 50vw)`. `body` and `main` clip the overflow.
@@ -243,7 +249,8 @@ Base unit 4px.
 layout.tsx   Atmosphere → skip link → SiteNav → {page} → Contact → footer
 /            Hero (Backdrop + Process) → Companies → Services → Orbit → Cases
 /about       Intro (Portrait) → Timeline
-/work/<slug> Story: title, lead, facts, then parts. One page per entry in CASES
+/blog        Title → PostFilter → Posts
+/blog/<slug> Tag and date, title, lead, facts → cover → prose. One page per file in content/blog
 ```
 
 Pages render only `<main id="main">`. The nav, contact section and footer come from the layout, so never repeat them.
@@ -337,17 +344,18 @@ Ink text with a `--border` underline that firms up to `--ink` on hover. Link the
 
 `SiteNav` in `apps/web` wraps it and supplies the content.
 
-| Prop                   | Notes                                                                         |
-| :--------------------- | :---------------------------------------------------------------------------- |
-| `links`                | Sections of the home page. Marked with `aria-current="location"`              |
-| `pages`                | Separate pages, shown after a thin divider. Marked with `aria-current="page"` |
-| `action`               | The button on the right, visible at every width                               |
-| `mark`, `name`, `home` | Logo, name and where they lead                                                |
-| `onThemeChange`        | Saves the theme after the key is pressed                                      |
+| Prop                   | Notes                                                                                                       |
+| :--------------------- | :---------------------------------------------------------------------------------------------------------- |
+| `links`                | Sections of the home page. Marked with `aria-current="location"`                                            |
+| `pages`                | Separate pages, shown after a thin divider. Marked with `aria-current="page"`, also on the pages under them |
+| `action`               | The button on the right, visible at every width                                                             |
+| `mark`, `name`, `home` | Logo, name and where they lead                                                                              |
+| `onThemeChange`        | Saves the theme after the key is pressed                                                                    |
 
 - The current link is marked by ink alone, with no dot or underline.
 - Below 760px the links move into a sheet. It closes on a choice, on Escape (focus returns to the menu key) and on a press outside.
 - Keep labels to one word.
+- The gap between links shrinks to 16px just above 760px, where five links only just fit. A sixth needs a new plan.
 
 ### Atmosphere
 
@@ -414,7 +422,7 @@ Finished projects as large screens, circling over a floor that lights up under t
 
 ### Cases
 
-One row per case study: a patch of floor that tells the story, beside its title, client and one sentence. The sides swap on every row, and the whole row is the link.
+The projects named in `FEATURED` in `content.ts`, one row each: a patch of floor that tells the story, beside its title, client and one sentence. The sides swap on every row, and the whole row is the link.
 
 | Field    | Notes                                                                                                                                            |
 | :------- | :----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -425,7 +433,22 @@ One row per case study: a patch of floor that tells the story, beside its title,
 
 On phones each case is a short row with words on the left and the scene on the right, so all three fit on one screen. The sentence is left out there, because the story opens with it.
 
-The scene acts out the title, so someone who skips the words still gets the point. A new case needs its own scene. Write it with `patch()`, which asks for the height and light of one square at a time.
+The scene acts out the title, so someone who skips the words still gets the point. A project needs its own scene to appear here. Write it with `patch()`, which asks for the height and light of one square at a time. Projects that only live on the blog can use an image instead.
+
+`Scene` draws one of these on its own, from a `name` and a `tone`. It fills the height it is given.
+
+### Posts
+
+The blog's grid: three columns, then two, then one, without a breakpoint. Each card is an optional picture or scene at 16:10, the tag and month in `small`, the title in `heading` and one sentence. The whole card is the link. A card with neither picture nor scene starts with its words at the top of the row.
+
+`PostFilter` is the row of tags above it, with a square that lights up beside the chosen one, like the project names in `Orbit`. `PostGrid` in `apps/web` joins the two:
+
+- A tag appears once it has a post, and the row appears once two tags do.
+- The choice is kept in the address, as `/blog?tag=dev-stories`. An unknown tag shows every post.
+
+### Prose
+
+`.prose` in `site.css` styles what Markdown makes: headings, lists, quotes, rules, tables, images and code. Code blocks and wide tables scroll inside their own box. Code is colored at build time with `github-dark-default` and `github-light-default`, which keep every token above 4.5:1 on `--surface`.
 
 ### Lit
 
@@ -518,7 +541,7 @@ When drawing a scene:
 - "I" speaks to "you": "I plan, design and build Shopify and Next.js stores, and the web apps and AI tools around them."
 - Say what was built and for whom. Skip "passionate", "cutting-edge" and resume phrasing like "Enhanced X through Y".
 - Job descriptions on About keep to what the LinkedIn profile claims, in plain words.
-- Case studies never name a client, or give a detail that would identify one. State what was built, and give a number only when it can be backed up.
+- Project posts never name a client, or give a detail that would identify one. State what was built, and give a number only when it can be backed up.
 - No emoji and no exclamation marks.
 - Use curly apostrophes (I’ve) and en dashes in ranges (Nov 2021 – Jul 2023).
 - Links that leave the site get `target="_blank"` and `rel="noopener noreferrer"`.
@@ -543,6 +566,7 @@ When drawing a scene:
 | Image          | Size               | Format |
 | :------------- | :----------------- | :----- |
 | Project screen | 1210 × 743         | WebP   |
+| Post image     | 1600 × 1000        | WebP   |
 | Portrait       | 800 × 800          | WebP   |
 | Company logo   | 100 × 100          | WebP   |
 | Share image    | 1200 × 630         | PNG    |
@@ -562,6 +586,41 @@ When drawing a scene:
 - Put scroll-driven animation inside `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`, so the resting style is the finished state.
 
 ## Recipes
+
+### Write a post
+
+Add one file to `apps/web/content/blog`. Its name is the address, so `faster-carts.mdx` is `/blog/faster-carts`. The grid, the sitemap and the search metadata pick it up.
+
+````mdx
+export const post = {
+  title: "Making a cart feel faster",
+  lit: "faster",
+  tag: "Tech",
+  date: "2027-01-15",
+  text: "What I changed when a cart took two seconds to open.",
+  tone: "orange",
+  image: {
+    src: "/img/blog/faster-carts.webp",
+    alt: "The cart, open on a phone",
+  },
+}
+
+The first paragraph.
+
+## A heading
+
+```ts title="cart.ts"
+const open = true
+```
+````
+
+- `title`, `tag`, `date` and `text` are needed. `tag` is `Tech`, `Dev Stories` or `Projects`.
+- `lit` is the last word of the title, drawn in cells, in lowercase a to z. `tone` is its light, green if left out.
+- `image` is a file in `apps/web/public`. It shows on the card and under the header.
+- A project adds `project`, with its `client`, its `facts` and, if it has them, a `scene` and a link (`href` and `action`). Copy `octobot.mdx`.
+- Start headings at `##`, because the title is the `h1`.
+- A component can be imported at the top of the file and used in the text.
+- A mistake stops the build and names the file and the field.
 
 ### Add a page
 
@@ -625,7 +684,7 @@ The artifact describes the first version of the system. Where they differ, this 
 | `Nav`                  | One list of links. The action hides below 430px               | Sections and pages apart. The action always stays, and the theme key moves into the menu |
 | `Orbit`                | No list of projects, and nothing in place of a missing button | A list of names below the ring, and a `note` for offline projects                        |
 | Logo                   | "No logo file yet", plus a drawn `Mark` component             | An image, `logo.webp`. No `Mark`                                                         |
-| Pages                  | Home only                                                     | Home, About and case studies, with shared chrome in the layout                           |
+| Pages                  | Home only                                                     | Home, About and the blog, with shared chrome in the layout                               |
 | Light theme words      | The lights                                                    | Deeper `--cell-*` colors                                                                 |
-| New components         |                                                               | `Lit`, `Portrait`, `Timeline`                                                            |
+| New components         |                                                               | `Lit`, `Portrait`, `Timeline`, `Posts`                                                   |
 | Not in the code        | `Box`, `Shipped`, `Showcase`, `Wordmark`, `Mark`              | Not brought over. Their unused styles are gone too                                       |

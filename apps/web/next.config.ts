@@ -3,6 +3,9 @@ import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
   transpilePackages: ["@workspace/ui"],
+  redirects: async () => [
+    { source: "/work/:slug", destination: "/blog/:slug", permanent: true },
+  ],
 }
 
 // Turbopack takes plugins by name only

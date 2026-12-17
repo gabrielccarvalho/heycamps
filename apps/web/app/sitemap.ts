@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next"
 
-import { CASES, PAGES, URL } from "@/lib/content"
+import { PAGES, URL } from "@/lib/content"
+import { getPosts } from "@/lib/posts"
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getPosts()
   return [
     URL,
     ...PAGES.map((p) => URL + p.href),
-    ...CASES.map((it) => `${URL}/work/${it.slug}`),
+    ...posts.map((post) => `${URL}/blog/${post.slug}`),
   ].map((url) => ({ url }))
 }

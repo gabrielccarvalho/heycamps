@@ -1,18 +1,32 @@
 import type { Metadata } from "next"
 
-import { Cases } from "@workspace/ui/heycamps/cases"
+import { Cases, type CaseItem } from "@workspace/ui/heycamps/cases"
 import { Companies } from "@workspace/ui/heycamps/companies"
 import { Lit } from "@workspace/ui/heycamps/lit"
 import { Orbit } from "@workspace/ui/heycamps/orbit"
 import { Services } from "@workspace/ui/heycamps/services"
 
 import { Hero } from "@/components/hero"
-import { CASES, PROJECTS, SERVICES } from "@/lib/content"
+import { FEATURED, PROJECTS, SERVICES } from "@/lib/content"
 import { logos } from "@/lib/logos"
+import { getPosts } from "@/lib/posts"
 
 export const metadata: Metadata = { alternates: { canonical: "/" } }
 
-export default function Page() {
+async function featured(): Promise<CaseItem[]> {
+  const posts = await getPosts()
+  return FEATURED.map((slug) => {
+    const post = posts.find((it) => it.slug === slug)
+    if (!post?.project?.scene) {
+      throw new Error(`FEATURED: ${slug} needs a post with a project.scene`)
+    }
+    const { client, scene } = post.project
+    const { title, text, tone } = post
+    return { title, client, text, href: `/blog/${slug}`, scene, tone }
+  })
+}
+
+export default async function Page() {
   return (
     <main id="main">
       <Hero />
@@ -38,16 +52,7 @@ export default function Page() {
         <p className="lead hc-arrive">
           Three projects, the problem behind each one and what I built.
         </p>
-        <Cases
-          items={CASES.map((it) => ({
-            title: it.title.join(" "),
-            client: it.client,
-            text: it.text,
-            href: `/work/${it.slug}`,
-            scene: it.scene,
-            tone: it.tone,
-          }))}
-        />
+        <Cases items={await featured()} />
       </section>
     </main>
   )
